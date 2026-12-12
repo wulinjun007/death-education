@@ -1,167 +1,181 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>死亡教育 · 证据驱动</title>
-<style>
-:root {
-  --bg: #f5f5f7;
-  --text: #1d1d1f;
-  --secondary: #86868b;
-  --accent: #0071e3;
-  --card: #ffffff;
-  --max: 980px;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.47;
-  font-size: 17px;
-  -webkit-font-smoothing: antialiased;
-}
-nav {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(245,245,247,0.8);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(0,0,0,0.08);
-  padding: 0 22px;
-  height: 48px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-nav a { color: var(--text); text-decoration: none; font-size: 14px; margin: 0 12px; }
-nav a:hover { color: var(--accent); }
-.logo { font-weight: 600; letter-spacing: -0.01em; }
-.container { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
-.hero {
-  padding: 120px 0 80px;
-  text-align: center;
-}
-.hero h1 {
-  font-size: 56px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.07;
-  margin-bottom: 16px;
-}
-.hero p { font-size: 21px; color: var(--secondary); max-width: 600px; margin: 0 auto 32px; }
-.btn {
-  display: inline-block; background: var(--accent); color: white; padding: 12px 22px;
-  border-radius: 980px; text-decoration: none; font-size: 17px; font-weight: 400;
-}
-.btn:hover { background: #0077ed; }
-section { padding: 80px 0; }
-section h2 {
-  font-size: 40px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 24px;
-  text-align: center;
-}
-.card {
-  background: var(--card); border-radius: 18px; padding: 40px; margin: 24px 0;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-}
-.card h3 { font-size: 28px; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.01em; }
-.card p, .card li { margin-bottom: 12px; color: #333; }
-.card ul { padding-left: 20px; }
-.sources { font-size: 14px; color: var(--secondary); margin-top: 16px; }
-footer {
-  text-align: center; padding: 40px 0; color: var(--secondary); font-size: 12px;
-  border-top: 1px solid rgba(0,0,0,0.08);
-}
-@media (max-width: 768px) {
-  .hero h1 { font-size: 36px; }
-  .hero { padding: 80px 0 60px; }
-  section h2 { font-size: 32px; }
-  .card { padding: 24px; }
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>关于死亡的三件事 — 人类的遗憾、死亡的表现、死亡的终结</title>
+<meta name="description" content="一个面向成年公众的中文死亡教育网站原型：人类的遗憾、死亡的表现、死亡的终结。分清哪些是事实、是谁的经历、是哪种信念，然后自己决定接下来做什么。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('d3.settings')||'{}'),d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.motion==='reduce')d.setAttribute('data-motion','reduce');if(s.plain)d.setAttribute('data-plain','1');if(s.font)d.setAttribute('data-font',s.font);}catch(e){}})();</script>
 </head>
-<body>
-<nav>
-  <div class="logo">死亡教育</div>
-  <div>
-    <a href="#regrets">人类的遗憾</a>
-    <a href="#manifestations">死亡的表现</a>
-    <a href="#end">死亡的终结</a>
-    <a href="#sources">依据</a>
-  </div>
-</nav>
+<body data-title="关于死亡的三件事">
+<a class="skip" href="#main">跳到主内容</a>
+<div class="draft"><p><strong>原型，内容尚未经专业审阅。</strong>内容经过出处核对，但还没有经过医学、法律和宗教方面的专业审阅。它不提供医疗建议，也不能用来判断任何人的状况。 <a href="about.html#review">了解详情</a></p></div>
+<header class="nav"><nav class="nav-inner" aria-label="主导航"><a class="nav-brand" href="index.html">关于死亡的三件事</a><ul class="nav-links"><li><a href="regret.html">遗憾</a></li><li><a href="dying.html">表现</a></li><li><a href="ending.html">终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源</a></li><li><a href="resources.html">全球资源</a></li><li><a href="about.html">关于</a></li></ul><div class="nav-actions"><a class="nav-btn nav-support-btn" href="support.html">支持资源</a><button type="button" class="nav-btn nav-settings-btn" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button><a class="nav-btn nav-btn--accent" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a><button type="button" class="nav-btn nav-menu-btn" data-open="menu" aria-label="打开目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>目录</button></div></nav></header>
 
-<div class="hero container">
-  <h1>直面死亡<br>以证据为凭</h1>
-  <p>基于 thanatology 一手研究与临床数据，探讨人类的遗憾、死亡的表现与死亡的终结。</p>
-  <a href="#regrets" class="btn">开始阅读</a>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap">
+  <p class="resume" data-resume hidden><a class="textlink" href="index.html">接着上次看</a></p>
+  <p class="eyebrow">中文死亡教育 · 原型</p>
+  <h1>关于死亡的<br>三件事。</h1>
+  <p class="lede">人类的遗憾。死亡的表现。死亡的终结。一次自主的浏览：分清哪些是事实、是谁的经历、是哪种信念，然后自己决定接下来做什么。</p>
+  <div class="btn-row">
+    <a class="btn btn--primary" href="#questions">从一个问题开始</a>
+    <a class="btn" href="dying.html#s1">先看：临终前的身体变化</a>
+  </div>
+
+  <figure class="hero-fig">
+    <picture>
+      <source media="(max-width: 733px)" srcset="assets/img/hero-900.jpg">
+      <img src="assets/img/hero-1800.jpg" width="1800" height="1200" alt="清晨的湖面，薄雾贴着水面，远处是深色的树林和淡粉色的天空。" decoding="async">
+    </picture>
+    <figcaption>原型阶段的占位照片，不是临终场景：清晨的湖面。照片：Z3lvs，CC0，<a href="https://commons.wikimedia.org/wiki/File:Hebgen_Lake_at_dawn_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons 原图</a>。</figcaption>
+  </figure>
+</div></section>
+
+<section class="band band--flush" id="themes"><div class="wrap">
+  <div class="themes">
+    <a class="tile tile--1" href="regret.html">
+      <p class="eyebrow">第一件事</p>
+      <h2>人类的遗憾</h2>
+      <p>哪些说法来自研究，哪些是一位从业者的归纳。同一个遗憾，可以分开来看。</p>
+      <span class="more">人临终前会遗憾什么 <svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></span>
+    </a>
+    <a class="tile tile--2" href="dying.html">
+      <p class="eyebrow">第二件事</p>
+      <h2>死亡的表现</h2>
+      <p>临终前身体可能发生哪些变化，为什么没有时间表，身边的人会有什么反应。</p>
+      <span class="more">家人临终时会是什么样 <svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></span>
+    </a>
+    <a class="tile tile--3" href="ending.html">
+      <p class="eyebrow">第三件事</p>
+      <h2>死亡的终结</h2>
+      <p>生命如何结束，结束之后留下什么。哪些可以证实，哪些存在争议，哪些无法回答。</p>
+      <span class="more">死了之后还有没有“什么” <svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></span>
+    </a>
+  </div>
+</div></section>
+
+<section class="band band--alt" id="questions"><div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">从这里开始</p>
+    <h2 class="h2">你带着什么问题来？</h2>
+    <p class="sub">点一个问题，直接落到回答处。不需要按顺序读。</p>
+  </div>
+  <ul class="qgrid">
+    <li><a class="tile-q" href="regret.html#s3">网上说的“临终五大遗憾”，是真的吗？</a></li>
+    <li><a class="tile-q" href="regret.html#s2">关于遗憾，研究发现了什么？</a></li>
+    <li><a class="tile-q" href="dying.html#s1">家人临终时，身体会有什么变化？</a></li>
+    <li><a class="tile-q" href="dying.html#timetable">我能判断家人还剩多少时间吗？</a></li>
+    <li><a class="tile-q" href="dying.html#s2">死亡在医学上是怎么判定的？</a></li>
+    <li><a class="tile-q" href="dying.html#s3">亲人正在离开，我这样的反应正常吗？</a></li>
+    <li><a class="tile-q" href="dying.html#s4">要不要跟他谈死亡？</a></li>
+    <li><a class="tile-q" href="dying.html#care">我正在照护家人，现在该做什么？</a></li>
+    <li><a class="tile-q" href="ending.html#s2">生前预嘱，在我住的地方有效吗？</a></li>
+    <li><a class="tile-q" href="ending.html#s5">哪些我们能知道，哪些无法回答？</a></li>
+    <li><a class="tile-q" href="science.html">科技能让人不死吗？</a></li>
+    <li><a class="tile-q" href="support.html">我现在很难受，想找人聊聊。</a></li>
+  </ul>
+  <p class="small" style="margin-top:1.2rem">这些问题是按现有资料推出来的，还没有经过访谈验证。</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="grid-2">
+    <div class="note-box">
+      <h3>这个网站不做什么</h3>
+      <ul>
+        <li>不提供医疗建议，不能用来判断任何人的状况。</li>
+        <li>不要求你释然、原谅、积极，或者接受某种人生观。</li>
+        <li>没有测验，没有打分，没有“完成度”。</li>
+        <li>内容经过出处核对，但还没有经过专业审阅。</li>
+      </ul>
+    </div>
+    <div class="note-box">
+      <h3>你可以随时停下</h3>
+      <ul>
+        <li>每一节都可以跳过，直接看小结。</li>
+        <li>任何一屏都能暂停、离开。</li>
+        <li>可以切换纯文字模式，或减少动态。</li>
+        <li>想写点什么，可以写给自己，只保存在这台设备上。</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band band--alt"><div class="wrap">
+  <div class="section-head section-head--center">
+    <p class="eyebrow">怎么读</p>
+    <h2 class="h2">四种内容，四种标记。</h2>
+    <p class="sub">每一段内容都标明它是什么。标记同时用文字和形状，不只靠颜色。</p>
+  </div>
+  <ul class="legend">
+    <li><span class="tag tag--facts"><svg class="shape" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3"/></svg>事实·研究</span><p>有出处、可以核查的陈述，包括医学、法律和科学研究。点句子后面的“来源”，能看到它关于谁、有什么局限。</p></li>
+    <li><span class="tag tag--lived"><svg class="shape" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>个人经历</span><p>某一个人的经历和感受。它值得被听见，但不代表所有人。</p></li>
+    <li><span class="tag tag--belief"><svg class="shape" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14H1z"/></svg>文化信念</span><p>某种宗教、哲学或习俗的看法。它不是医学事实，网站也不评价它。</p></li>
+    <li><span class="tag tag--art"><svg class="shape" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8z"/></svg>艺术表达</span><p>文学、影像等创作，用来表达和引发思考。</p></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">控制</p>
+    <h2 class="h2">节奏由你来定。</h2>
+  </div>
+  <ul class="controls">
+    <li><h3>展开与跳过</h3><p>每节先给一句话回答。细节收在卡片里，点开才看；每节顶部都能直接跳到小结。</p></li>
+    <li><h3>暂停与离开</h3><p>“暂停”随时可用。它会带你到一个可以停下来的页面，从那里导出看过的来源，或者就这样离开。</p></li>
+    <li><h3>纯文字与减少动态</h3><p>在“设置”里打开。去掉材质、阴影、颜色和动效，信息内容完全相同。</p></li>
+  </ul>
+  <div class="btn-row" style="margin-top:1.6rem">
+    <button type="button" class="btn" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>打开设置</button>
+    <a class="btn" href="stop.html">试试暂停</a>
+  </div>
+</div></section>
+
+<section class="band band--alt"><div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">依据与同行</p>
+    <h2 class="h2">每一句话，都能查到出处。</h2>
+  </div>
+  <div class="grid-2">
+    <div class="note-box">
+      <h3>来源中心</h3>
+      <p>站内有 51 条依据，逐条列出内容主张、来源、适用情境、限制与反例、核对层级和审阅状态。</p>
+      <a class="textlink" href="sources.html">打开来源中心<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></a>
+    </div>
+    <div class="note-box">
+      <h3>全球还有谁在做</h3>
+      <p>世界各地关于死亡讨论、临终计划和哀伤支持的公开资源，以及 GitHub 上的相关开源项目。</p>
+      <a class="textlink" href="resources.html">查看全球相关内容<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></a>
+    </div>
+    <div class="note-box">
+      <h3>项目方案</h3>
+      <p>这个网站的目标、证据、信息架构、章节样板、实施方案和验证方案，六份文档全部公开。</p>
+      <a class="textlink" href="plan.html">阅读项目方案<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></a>
+    </div>
+    <div class="note-box">
+      <h3>科学专题</h3>
+      <p>人类能否消灭死亡？寿命上限是不是固定的？这是一个正在争论的科学问题，单独成篇。</p>
+      <a class="textlink" href="science.html">进入科学专题<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></a>
+    </div>
+  </div>
+</div></section>
+
+</main>
+<footer class="footer"><div class="wrap wrap--narrow">
+<ul class="footer-links"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul>
+<p>关于死亡的三件事 · 人类的遗憾、死亡的表现、死亡的终结。内容尚未经专业审阅；不提供医疗建议，也不能用来判断任何人的状况。</p>
+<p>没有账号，没有追踪脚本。阅读位置和笔记只保存在你自己的设备上。<a href="about.html#privacy">隐私说明</a></p>
+<p>核对日期：来源 2026-12-06；全球资源、GitHub 项目与影像 2026-12-13。</p>
+</div></footer>
+<div class="bar">
+<a class="bar-item" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a>
+<a class="bar-item" href="support.html">支持资源</a>
+<button type="button" class="bar-item" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button>
 </div>
-
-<section id="regrets">
-  <div class="container">
-    <h2>人类的遗憾</h2>
-    <div class="card">
-      <h3>时间模式：短期行动，长期不行动</h3>
-      <p>Gilovich 与 Medvec（1994–1995）通过电话调查、问卷与访谈发现，人们最大的遗憾往往是未能做的事情（inaction），而非做过的错误（action）。短期更多后悔行动，长期更多后悔不行动。</p>
-      <ul>
-        <li>原始方法：情景实验 + 回顾性报告，显示不行动遗憾随时间增强。</li>
-        <li>后续复制与情感剖面研究确认：行动遗憾偏“热”情绪（愤怒），不行动遗憾含 wistfulness 与 despair。</li>
-        <li>临终对话研究识别 validation regret、intersubjective regret、encumbrance regret 等主题。</li>
-      </ul>
-      <p class="sources">主要来源：Gilovich & Medvec, Journal of Personality and Social Psychology (1994); Psychological Review (1995)。注意区分系统研究与临床轶事（如 Bronnie Ware 观察）。</p>
-    </div>
-  </div>
-</section>
-
-<section id="manifestations">
-  <div class="container">
-    <h2>死亡的表现</h2>
-    <div class="card">
-      <h3>高特异性临床体征</h3>
-      <p>David Hui 等 IPOD 前瞻性纵向队列研究（357 例晚期癌症患者，每 12 小时系统记录）识别出死亡前 3 天内高特异性（>95%）体征，并计算阳性似然比（LR）。</p>
-      <ul>
-        <li>非反应性瞳孔（LR ≈ 16.7）</li>
-        <li>桡动脉无脉（LR ≈ 15.6）</li>
-        <li>下颌运动呼吸（LR ≈ 10）</li>
-        <li>Cheyne-Stokes 呼吸、死亡喉鸣、尿量显著减少等</li>
-        <li>早期体征（意识下降、PPS ≤20%、液体吞咽困难）出现更早，特异性较低</li>
-      </ul>
-      <p>这些为观察性预后标志，非绝对预测。样本以癌症为主。Cicely Saunders 的 total pain 框架进一步涵盖身体、心理、社会与精神维度。</p>
-      <p class="sources">主要来源：Hui et al., The Oncologist (2014); Cancer (2015)。NCI PDQ Last Days of Life 与 Hospice Foundation 指南引用相关观察。</p>
-    </div>
-  </div>
-</section>
-
-<section id="end">
-  <div class="container">
-    <h2>死亡的终结</h2>
-    <div class="card">
-      <h3>生物、叙事与文化层面</h3>
-      <p>生理终结：永久丧失意识能力与全部脑干功能（循环停止或灾难性脑损伤后）。</p>
-      <p>叙事与意义：Kübler-Ross 通过约 200 例原始访谈强调倾听患者本身；Saunders 临床记录与“total pain”概念强调未竟事务处理与多维照护。终结不仅是生物停止，也是叙事重构与哀伤适应的起点。</p>
-      <p>文化差异：华人语境更多讨论“生死素养”“善生善死”，而非单纯死亡教育。ADEC Body of Knowledge 提供跨学科共识框架。</p>
-      <p class="sources">主要来源：Kübler-Ross 原始访谈方法；Saunders 档案与 writings；ADEC Handbook of Thanatology 与 Body of Knowledge Outline。</p>
-    </div>
-  </div>
-</section>
-
-<section id="sources">
-  <div class="container">
-    <h2>方法与可信依据</h2>
-    <div class="card">
-      <h3>一手素材与专业标准</h3>
-      <ul>
-        <li>前瞻性队列 + 系统体征记录（Hui 团队）</li>
-        <li>原始患者访谈与临床笔记（Kübler-Ross, Saunders）</li>
-        <li>验证量表：PPS、Decision Regret Scale 等</li>
-        <li>专业共识：ADEC 认证体系与 Body of Knowledge；NCI/ACP 临床指南</li>
-        <li>可重复性：高特异性体征与遗憾时间模式有后续引用与复制研究</li>
-      </ul>
-      <p>本站内容基于同行评审研究与临床指南，教育用途，不构成医疗建议。局限透明：样本偏向、设计质量差异等已注明。</p>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <p>证据驱动的死亡教育 · 基于 thanatology 一手研究</p>
-    <p>© 2026 · 仅供教育参考</p>
-  </div>
-</footer>
+<dialog id="settings" class="sheet" aria-labelledby="settings-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="settings-title">设置</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭设置"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="field"><span class="fl" id="fl-theme">外观</span><div class="seg" role="group" aria-labelledby="fl-theme"><label><input type="radio" name="d3-theme" value="system" data-set="theme"><span>跟随系统</span></label><label><input type="radio" name="d3-theme" value="light" data-set="theme"><span>浅色</span></label><label><input type="radio" name="d3-theme" value="dark" data-set="theme"><span>深色</span></label></div></div><div class="field"><span class="fl" id="fl-motion">动效</span><div class="seg" role="group" aria-labelledby="fl-motion"><label><input type="radio" name="d3-motion" value="system" data-set="motion"><span>跟随系统</span></label><label><input type="radio" name="d3-motion" value="reduce" data-set="motion"><span>减少动态</span></label></div></div><div class="field"><span class="fl" id="fl-font">字号</span><div class="seg" role="group" aria-labelledby="fl-font"><label><input type="radio" name="d3-font" value="system" data-set="font"><span>标准</span></label><label><input type="radio" name="d3-font" value="large" data-set="font"><span>大</span></label><label><input type="radio" name="d3-font" value="larger" data-set="font"><span>特大</span></label></div></div><div class="field"><label class="switch"><input type="checkbox" data-set="plain"><span class="sw" aria-hidden="true"></span><b>纯文字模式</b></label><p class="small" style="margin:.5rem 0 0">去掉材质、阴影和颜色，只留文字、形状和边框。信息内容完全相同。</p></div><div class="field"><span class="fl">保存在这台设备上的内容</span><p class="small" style="margin:0 0 .7rem">阅读位置、写给自己的笔记、看过的来源和这些设置，只保存在这台设备的这个浏览器里，不会上传。</p><button type="button" class="btn btn--plain btn--danger" data-clear>清除本机数据</button></div></div></dialog><dialog id="source" class="sheet" aria-labelledby="source-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="source-title">来源</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>在阅读页点句子后面的“来源”按钮，这里会显示这条说法的出处、适用范围和核对情况。</p><p><a href="sources.html">全部依据都列在来源中心</a>。</p></div></dialog><dialog id="menu" class="sheet" aria-labelledby="menu-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="menu-title">目录</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="menu-list"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul></div></dialog>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

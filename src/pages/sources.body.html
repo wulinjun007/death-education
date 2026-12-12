@@ -1,0 +1,40 @@
+<div class="wrap">
+<header class="chapter">
+  <p class="crumb"><a href="index.html">首页</a><span class="sep">›</span><span aria-current="page">来源中心</span></p>
+  <p class="eyebrow">依据</p>
+  <h1>来源中心</h1>
+  <p class="lede">站内每一条事实陈述的依据。51 条，逐条可查。</p>
+</header>
+
+<section class="band band--flush">
+  <div class="note-box" style="max-width:56rem">
+    <h2>怎样读核对层级</h2>
+    <ul>
+      <li><span class="lvl">T1</span> 已经打开原始页面，或者读过摘要全文。可以进入页面，但仍然需要专业审阅。</li>
+      <li><span class="lvl">T2</span> 只核实了题录，摘要没有读。页面上只转述题名能够支持的内容。</li>
+      <li><span class="lvl lvl--t3">T3</span> 只有搜索摘要，没有打开原页。不进入内容页面。列在这里，是为了让缺口看得见。</li>
+    </ul>
+    <p>全部条目的审阅状态都是“未审阅”。{{more:查看审阅记录|about.html#review}}</p>
+    <p>“来源中心只说明出处是否真实存在，不说明内容已经获得专业人员认可。”</p>
+  </div>
+
+  <div class="filters" data-filter>
+    <span class="fl">主题</span>
+    <button type="button" class="chip" data-k="theme" data-v="all" aria-pressed="true">全部</button>
+    <button type="button" class="chip" data-k="theme" data-v="遗憾" aria-pressed="false">遗憾</button>
+    <button type="button" class="chip" data-k="theme" data-v="表现" aria-pressed="false">死亡的表现</button>
+    <button type="button" class="chip" data-k="theme" data-v="终结" aria-pressed="false">死亡的终结</button>
+    <button type="button" class="chip" data-k="theme" data-v="横向" aria-pressed="false">横向</button>
+    <span class="fl">核对层级</span>
+    <button type="button" class="chip" data-k="level" data-v="all" aria-pressed="true">全部</button>
+    <button type="button" class="chip" data-k="level" data-v="T1" aria-pressed="false">T1</button>
+    <button type="button" class="chip" data-k="level" data-v="T2" aria-pressed="false">T2</button>
+    <button type="button" class="chip" data-k="level" data-v="T3" aria-pressed="false">T3</button>
+  </div>
+  <p class="filter-status" aria-live="polite"></p>
+
+  {{srclist}}
+
+  <p class="small" style="margin-top:1.8rem">原始表格：<a href="plan/02-证据表.csv">02-证据表.csv</a>。每个主题有哪些可靠素材、不能用来证明什么、还缺什么：{{more:证据地图|plan-02.html}}</p>
+</section>
+</div>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>首版实施方案 — 项目方案 — 关于死亡的三件事</title>
+<meta name="description" content="项目方案文档：首版实施方案。内容尚未经专业审阅；不提供医疗建议，也不能用来判断任何人的状况。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('d3.settings')||'{}'),d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.motion==='reduce')d.setAttribute('data-motion','reduce');if(s.plain)d.setAttribute('data-plain','1');if(s.font)d.setAttribute('data-font',s.font);}catch(e){}})();</script>
+</head>
+<body class="page-article" data-title="关于死亡的三件事">
+<a class="skip" href="#main">跳到主内容</a>
+<div class="draft"><p><strong>原型，内容尚未经专业审阅。</strong>内容经过出处核对，但还没有经过医学、法律和宗教方面的专业审阅。它不提供医疗建议，也不能用来判断任何人的状况。 <a href="about.html#review">了解详情</a></p></div>
+<header class="nav"><nav class="nav-inner" aria-label="主导航"><a class="nav-brand" href="index.html">关于死亡的三件事</a><ul class="nav-links"><li><a href="regret.html">遗憾</a></li><li><a href="dying.html">表现</a></li><li><a href="ending.html">终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源</a></li><li><a href="resources.html">全球资源</a></li><li><a href="about.html">关于</a></li></ul><div class="nav-actions"><a class="nav-btn nav-support-btn" href="support.html">支持资源</a><button type="button" class="nav-btn nav-settings-btn" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button><a class="nav-btn nav-btn--accent" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a><button type="button" class="nav-btn nav-menu-btn" data-open="menu" aria-label="打开目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>目录</button></div></nav></header>
+
+<main id="main" tabindex="-1">
+<div class="wrap wrap--narrow doc"><article class="doc"><p class="crumb"><a href="plan.html">项目方案</a><span class="sep">›</span><span>05</span></p><h1>首版实施方案</h1><p class="muted" style="font-size:.92rem;margin-bottom:1.6rem">原始文件：<a href="plan/05-首版实施方案.md">05-首版实施方案.md</a> · 写于 2026-12-06</p><nav class="toc" aria-label="本文目录"><h2>本文目录</h2><ol><li><a href="#1-工作顺序">1　工作顺序</a></li><li><a href="#2-内容与设计怎样配合">2　内容与设计怎样配合</a></li><li><a href="#3-必要的协作角色">3　必要的协作角色</a></li><li><a href="#4-优先级">4　优先级</a></li><li><a href="#5-暂缓事项">5　暂缓事项</a></li><li><a href="#6-上线后的维护">6　上线后的维护</a></li><li><a href="#7-风险登记">7　风险登记</a></li><li><a href="#设计决策记录">设计决策记录</a></li></ol></nav><blockquote>
+<p>周数按“2–3 名核心成员，加兼职审阅人”估算（01 的假设 A-9），需要你确认。每一阶段都设了进入下一阶段的条件：条件不满足就停在那里，不靠压缩审阅或测试来赶进度。</p>
+</blockquote>
+<h2 id="1-工作顺序">1　工作顺序</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>时间</th>
+<th>做什么</th>
+<th>产出</th>
+<th>进入下一阶段的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 准备</td>
+<td>约 2 周</td>
+<td>确认默认地区和团队规模。招募审阅人，约定报酬和利益冲突声明。把证据表转成可协作维护的表格。向合作机构提交伦理审查申请（访谈与测试）</td>
+<td>角色名单；审阅流程；伦理审查受理</td>
+<td>医学审阅人和法律审阅人到位</td>
+</tr>
+<tr class="even">
+<td>1 补证据、定问题</td>
+<td>约 4 周</td>
+<td>补齐阻塞内容的缺口（02 的 P0）。做探索访谈（12–15 人），校准首页的问题卡，记录读者已有的说法和误解</td>
+<td>证据表覆盖 P0；问题卡修订稿；各节“要防的误解”清单</td>
+<td>P0 缺口都有可审阅的来源，或者明确决定这部分内容不上线</td>
+</tr>
+<tr class="odd">
+<td>2 样板章节与可点击原型</td>
+<td>约 4 周</td>
+<td>按 04 实现阅读、来源卡、控制条、减少动态、纯文字、本机笔记、结束页。<strong>同时</strong>启动叙事访谈的招募，因为它的周期最长</td>
+<td>可点击的原型；样板章节审阅签核</td>
+<td>样板章节通过一轮形成式测试和无障碍检查</td>
+</tr>
+<tr class="even">
+<td>3 主题二、主题三写作</td>
+<td>约 6 周，与阶段 4 并行</td>
+<td>主题二其余 4 节、主题三 5 节和科学专题。每一节都走：起草 → 专业审阅 → 可读性审阅 → 实现</td>
+<td>这两章的可测试版本</td>
+<td>各节审阅签核完毕</td>
+</tr>
+<tr class="odd">
+<td>4 叙事内容</td>
+<td>约 10–12 周，与阶段 2、3 并行</td>
+<td>访谈、转写、编辑、当事人确认、授权。产出主题一的 4 节和二③ 的叙述</td>
+<td>叙事章节</td>
+<td>至少 12 段已授权的叙述。达不到就把主题一降级（见第 7 节 R1）</td>
+</tr>
+<tr class="even">
+<td>5 总结性验收</td>
+<td>约 3 周</td>
+<td>专业审阅签核；理解测试；可用性测试；无障碍检查；修复和复测</td>
+<td>验收报告</td>
+<td>内容准确、用户理解、体验可用三个维度达到 06 的通过标准；持续效果按 06 的上线后计划执行</td>
+</tr>
+<tr class="odd">
+<td>6 上线后</td>
+<td>持续</td>
+<td>处理反馈；复审来源；核对热线；跟进法规变化</td>
+<td>更新日志</td>
+<td>效果研究另立项目</td>
+</tr>
+</tbody>
+</table></div>
+<p>从阶段 0 到上线大约 16–20 周，前提是人手按时到位。</p>
+<p><strong>顺序上与原始设想不同的一点</strong>：先做主题二，后做主题一。原始顺序是遗憾、表现、终结。主题一依赖尚未开展的访谈，而主题二的依据现在最完整。先把主题二做成，可以尽早检验设计系统，也给访谈留出时间。</p>
+<h2 id="2-内容与设计怎样配合">2　内容与设计怎样配合</h2>
+<pre><code>证据表 ──► 文案草稿 ──► 专业审阅 ──► 可读性审阅 ──┐
+   │                                               ▼
+   │                                      设计与前端实现
+   │                                               ▼
+   └────────────────────────────────► 测试 ──► 修改 ──► 复测</code></pre>
+<ul>
+<li><strong>证据先行。</strong> 没有依据的内容不进入设计。页面上有多少个“来源”按钮，取决于证据表。</li>
+<li><strong>设计系统在样板章节阶段定型。</strong> 四类标签、来源卡、边界框、控制条这些组件，先用样板章节检验，再铺到其余各节。</li>
+<li><strong>实现从简。</strong> 首版是静态页面：打开快，容易做出纯文字版，没有服务器也就没有数据泄露的风险。内容用带证据ID的结构化文件保存，来源中心由它直接生成。</li>
+<li><strong>上线由验收条件决定，不由日期决定。</strong> 哪一节没通过验收，哪一节就不上。</li>
+</ul>
+<h2 id="3-必要的协作角色">3　必要的协作角色</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>人数</th>
+<th>负责什么</th>
+<th>要求</th>
+<th>何时介入</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>项目负责人兼内容主编</td>
+<td>1</td>
+<td>统筹；写作；决定取舍</td>
+<td>—</td>
+<td>全程</td>
+</tr>
+<tr class="even">
+<td>证据与研究人员</td>
+<td>1</td>
+<td>检索；维护证据表；组织测试与分析</td>
+<td>受过社会科学研究方法训练</td>
+<td>全程</td>
+</tr>
+<tr class="odd">
+<td>安宁疗护或姑息医学医师</td>
+<td>1 名以上</td>
+<td>审阅临终过程、照护、死亡判定以外的医学内容并签字</td>
+<td>实名，提供资质</td>
+<td>阶段 1 起</td>
+</tr>
+<tr class="even">
+<td>神经内科或重症医学科医师</td>
+<td>1 名以上</td>
+<td>审阅“死亡如何判定”一节</td>
+<td>实名，提供资质</td>
+<td>阶段 3</td>
+</tr>
+<tr class="odd">
+<td>精神科或心理治疗专业人员</td>
+<td>1 名以上</td>
+<td>审阅哀伤与支持资源；测试和访谈的后援</td>
+<td>实名，提供资质</td>
+<td>阶段 1 起</td>
+</tr>
+<tr class="even">
+<td>法律审阅人</td>
+<td>1 名以上</td>
+<td>审阅“法律与事务”一节及各处法律表述</td>
+<td>实名，提供资质</td>
+<td>阶段 1 起</td>
+</tr>
+<tr class="odd">
+<td>宗教与哲学审阅人</td>
+<td>每个被介绍的传统至少 1 名</td>
+<td>审阅本传统的内容</td>
+<td>在该传统内受到认可的研究者或从业者</td>
+<td>阶段 3</td>
+</tr>
+<tr class="even">
+<td>叙事编辑兼访谈员</td>
+<td>1</td>
+<td>访谈、转写、编辑、当事人确认</td>
+<td>受过质性访谈与伦理培训</td>
+<td>阶段 1 起</td>
+</tr>
+<tr class="odd">
+<td>体验设计与前端开发</td>
+<td>1–2</td>
+<td>设计系统、实现、无障碍</td>
+<td>懂无障碍</td>
+<td>阶段 2 起</td>
+</tr>
+<tr class="even">
+<td>测试主持与招募</td>
+<td>可由证据研究人员兼任</td>
+<td>招募、主持、记录</td>
+<td>—</td>
+<td>阶段 2 起</td>
+</tr>
+<tr class="odd">
+<td>伦理审查</td>
+<td>依托高校、医院或研究机构</td>
+<td>审查访谈与测试方案</td>
+<td>—</td>
+<td>阶段 0</td>
+</tr>
+<tr class="even">
+<td>顾问：丧亲者、晚期患者、照护者</td>
+<td>3–5</td>
+<td>审读内容；参与设计测试</td>
+<td>有偿</td>
+<td>阶段 1 起</td>
+</tr>
+</tbody>
+</table></div>
+<p>对审阅人的共同要求：实名；提供资质和单位；签署利益冲突声明；获得报酬；在网站上署名，除非本人不愿意。</p>
+<h2 id="4-优先级">4　优先级</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>级别</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0　首版必须有</td>
+<td>样板章节（二①）和主题二其余 4 节；主题三的 5 节和科学专题；来源中心；支持资源；控制条（暂停、跳过、减少动态、纯文字、字号）；本机笔记；结束页；关于本站与审阅记录</td>
+</tr>
+<tr class="even">
+<td>P1　上线后 3 个月内</td>
+<td>主题一全部 4 节（依赖访谈）；地区切换的完整内容；朗读或音频版（如果测试中有需求）</td>
+</tr>
+<tr class="odd">
+<td>P2　暂缓</td>
+<td>见第 5 节</td>
+</tr>
+</tbody>
+</table></div>
+<p>主题一属于 P1 而不是 P0，是因为它依赖访谈和授权。如果访谈进展顺利，它可以与 P0 同时上线。</p>
+<h2 id="5-暂缓事项">5　暂缓事项</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>事项</th>
+<th>为什么暂缓</th>
+<th>重新考虑的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>临终声音示例</td>
+<td>没有证据说明它有教学收益，这种声音本身就让身边人难受（D-07）；还需要伦理审查和授权</td>
+<td>有证据表明声音比文字更少造成误解</td>
+</tr>
+<tr class="even">
+<td>AI 问答</td>
+<td>生成的内容可能把信念说成事实，与核心目标冲突</td>
+<td>不考虑</td>
+</tr>
+<tr class="odd">
+<td>账号与云同步</td>
+<td>涉及服务器和隐私合规；需求未经验证（A-10）</td>
+<td>测试显示明显的跨设备需求</td>
+</tr>
+<tr class="even">
+<td>评论与社区</td>
+<td>需要审核；有隐私风险；读者之间可能互相误导</td>
+<td>访谈中反复被提起，并且完成了风险评估</td>
+</tr>
+<tr class="odd">
+<td>测验、打分、徽章</td>
+<td>与“不评价读者”冲突</td>
+<td>不考虑</td>
+</tr>
+<tr class="even">
+<td>分享功能</td>
+<td>涉及隐私；分享率也不能证明效果</td>
+<td>访谈确认有需求</td>
+</tr>
+<tr class="odd">
+<td>未成年人内容</td>
+<td>需要单独的设计和伦理审查</td>
+<td>另立项目</td>
+</tr>
+<tr class="even">
+<td>繁体及其他语言</td>
+<td>内容和法律情境都要本地化</td>
+<td>访谈显示明确需求</td>
+</tr>
+<tr class="odd">
+<td>人体低温保存等内容</td>
+<td>未检索资料（G-19）</td>
+<td>补齐证据后加入科学专题</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-上线后的维护">6　上线后的维护</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>事项</th>
+<th>频率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>检查来源链接是否失效</td>
+<td>每季度</td>
+</tr>
+<tr class="even">
+<td>核对热线与服务信息</td>
+<td>每季度</td>
+</tr>
+<tr class="odd">
+<td>复审医学内容（指南是否更新）</td>
+<td>每 6 个月，以及指南发布时</td>
+</tr>
+<tr class="even">
+<td>复审法律内容</td>
+<td>每年，以及法规变动时</td>
+</tr>
+<tr class="odd">
+<td>处理读者反馈</td>
+<td>两周内回应</td>
+</tr>
+<tr class="even">
+<td>记录修改日志</td>
+<td>每次修改</td>
+</tr>
+</tbody>
+</table></div>
+<p>每季度所需的人时需要等首版内容确定后再估算。</p>
+<h2 id="7-风险登记">7　风险登记</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>风险</th>
+<th>可能性</th>
+<th>影响</th>
+<th>应对</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td>访谈招募困难，或当事人事后撤回</td>
+<td>高</td>
+<td>中</td>
+<td>主题一降级为只上“一③”和“一④”；撤回机制写进授权书（见 06）</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td>审阅人不到位</td>
+<td>中</td>
+<td>高</td>
+<td>对应章节不上线</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td>内容被当成诊断工具</td>
+<td>中</td>
+<td>高</td>
+<td>边界框；页面摘要写明“不能用于判断”；不提供任何自查表</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td>读者在测试或使用中感到强烈困扰</td>
+<td>中</td>
+<td>高</td>
+<td>敏感内容前的可选预告；随时可停；支持资源常驻；测试中的暂停协议</td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td>来源链接失效</td>
+<td>高</td>
+<td>低到中</td>
+<td>每季度检查；来源卡保留出处文字，不只有链接</td>
+</tr>
+<tr class="even">
+<td>R6</td>
+<td>指南或法规更新</td>
+<td>中</td>
+<td>中</td>
+<td>固定复审周期；证据表记录核对日期</td>
+</tr>
+<tr class="odd">
+<td>R7</td>
+<td>人力不足</td>
+<td>中</td>
+<td>高</td>
+<td>缩减 P0 范围，不缩减审阅和测试</td>
+</tr>
+<tr class="even">
+<td>R8</td>
+<td>本机笔记被同一设备上的其他人看到</td>
+<td>低</td>
+<td>中</td>
+<td>首次使用时的说明；一键清除</td>
+</tr>
+<tr class="odd">
+<td>R9</td>
+<td>某一段话被断章取义地传播</td>
+<td>中</td>
+<td>中</td>
+<td>每段自足的写法；“关于谁”写在正文或展开层，不只在来源页</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="设计决策记录">设计决策记录</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>解决什么问题</th>
+<th>依据</th>
+<th>取舍</th>
+<th>怎样验证</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IM-1</td>
+<td>先做主题二，后做主题一</td>
+<td>主题二的依据现在最完整；主题一依赖访谈</td>
+<td>三个主题不能同时上线</td>
+<td>阶段 2 结束时回顾：这个顺序是否缩短了整体时间</td>
+</tr>
+<tr class="even">
+<td>IM-2</td>
+<td>设计系统在样板章节阶段定型</td>
+<td>标签和来源卡的结构取决于证据表的字段</td>
+<td>前期多花时间做一个完整的章节</td>
+<td>样板章节通过测试后，其余章节的实现不再改组件</td>
+</tr>
+<tr class="odd">
+<td>IM-3</td>
+<td>上线由验收条件决定</td>
+<td>日期驱动的上线会压缩审阅和测试</td>
+<td>上线时间不确定</td>
+<td>不适用</td>
+</tr>
+<tr class="even">
+<td>IM-4</td>
+<td>首版用静态页面，不设后端</td>
+<td>没有服务器就没有数据泄露的风险；纯文字版容易做</td>
+<td>读者反馈只能靠邮件或不记名的表单</td>
+<td>访谈确认读者能接受</td>
+</tr>
+<tr class="odd">
+<td>IM-5</td>
+<td>叙事访谈与设计实现并行启动</td>
+<td>访谈、确认、授权的周期最长</td>
+<td>访谈发现的问题可能来不及影响设计</td>
+<td>阶段 1 的探索访谈先把问题卡定下来</td>
+</tr>
+</tbody>
+</table></div>
+</article></div>
+</main>
+<footer class="footer"><div class="wrap wrap--narrow">
+<ul class="footer-links"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul>
+<p>关于死亡的三件事 · 人类的遗憾、死亡的表现、死亡的终结。内容尚未经专业审阅；不提供医疗建议，也不能用来判断任何人的状况。</p>
+<p>没有账号，没有追踪脚本。阅读位置和笔记只保存在你自己的设备上。<a href="about.html#privacy">隐私说明</a></p>
+<p>核对日期：来源 2026-12-06；全球资源、GitHub 项目与影像 2026-12-13。</p>
+</div></footer>
+<div class="bar">
+<a class="bar-item" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a>
+<a class="bar-item" href="support.html">支持资源</a>
+<button type="button" class="bar-item" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button>
+</div>
+<dialog id="settings" class="sheet" aria-labelledby="settings-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="settings-title">设置</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭设置"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="field"><span class="fl" id="fl-theme">外观</span><div class="seg" role="group" aria-labelledby="fl-theme"><label><input type="radio" name="d3-theme" value="system" data-set="theme"><span>跟随系统</span></label><label><input type="radio" name="d3-theme" value="light" data-set="theme"><span>浅色</span></label><label><input type="radio" name="d3-theme" value="dark" data-set="theme"><span>深色</span></label></div></div><div class="field"><span class="fl" id="fl-motion">动效</span><div class="seg" role="group" aria-labelledby="fl-motion"><label><input type="radio" name="d3-motion" value="system" data-set="motion"><span>跟随系统</span></label><label><input type="radio" name="d3-motion" value="reduce" data-set="motion"><span>减少动态</span></label></div></div><div class="field"><span class="fl" id="fl-font">字号</span><div class="seg" role="group" aria-labelledby="fl-font"><label><input type="radio" name="d3-font" value="system" data-set="font"><span>标准</span></label><label><input type="radio" name="d3-font" value="large" data-set="font"><span>大</span></label><label><input type="radio" name="d3-font" value="larger" data-set="font"><span>特大</span></label></div></div><div class="field"><label class="switch"><input type="checkbox" data-set="plain"><span class="sw" aria-hidden="true"></span><b>纯文字模式</b></label><p class="small" style="margin:.5rem 0 0">去掉材质、阴影和颜色，只留文字、形状和边框。信息内容完全相同。</p></div><div class="field"><span class="fl">保存在这台设备上的内容</span><p class="small" style="margin:0 0 .7rem">阅读位置、写给自己的笔记、看过的来源和这些设置，只保存在这台设备的这个浏览器里，不会上传。</p><button type="button" class="btn btn--plain btn--danger" data-clear>清除本机数据</button></div></div></dialog><dialog id="source" class="sheet" aria-labelledby="source-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="source-title">来源</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>在阅读页点句子后面的“来源”按钮，这里会显示这条说法的出处、适用范围和核对情况。</p><p><a href="sources.html">全部依据都列在来源中心</a>。</p></div></dialog><dialog id="menu" class="sheet" aria-labelledby="menu-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="menu-title">目录</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="menu-list"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul></div></dialog>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

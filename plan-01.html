@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>项目定义 — 项目方案 — 关于死亡的三件事</title>
+<meta name="description" content="项目方案文档：项目定义。内容尚未经专业审阅；不提供医疗建议，也不能用来判断任何人的状况。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('d3.settings')||'{}'),d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.motion==='reduce')d.setAttribute('data-motion','reduce');if(s.plain)d.setAttribute('data-plain','1');if(s.font)d.setAttribute('data-font',s.font);}catch(e){}})();</script>
+</head>
+<body class="page-article" data-title="关于死亡的三件事">
+<a class="skip" href="#main">跳到主内容</a>
+<div class="draft"><p><strong>原型，内容尚未经专业审阅。</strong>内容经过出处核对，但还没有经过医学、法律和宗教方面的专业审阅。它不提供医疗建议，也不能用来判断任何人的状况。 <a href="about.html#review">了解详情</a></p></div>
+<header class="nav"><nav class="nav-inner" aria-label="主导航"><a class="nav-brand" href="index.html">关于死亡的三件事</a><ul class="nav-links"><li><a href="regret.html">遗憾</a></li><li><a href="dying.html">表现</a></li><li><a href="ending.html">终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源</a></li><li><a href="resources.html">全球资源</a></li><li><a href="about.html">关于</a></li></ul><div class="nav-actions"><a class="nav-btn nav-support-btn" href="support.html">支持资源</a><button type="button" class="nav-btn nav-settings-btn" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button><a class="nav-btn nav-btn--accent" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a><button type="button" class="nav-btn nav-menu-btn" data-open="menu" aria-label="打开目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>目录</button></div></nav></header>
+
+<main id="main" tabindex="-1">
+<div class="wrap wrap--narrow doc"><article class="doc"><p class="crumb"><a href="plan.html">项目方案</a><span class="sep">›</span><span>01</span></p><h1>项目定义</h1><p class="muted" style="font-size:.92rem;margin-bottom:1.6rem">原始文件：<a href="plan/01-项目定义.md">01-项目定义.md</a> · 写于 2026-12-06</p><nav class="toc" aria-label="本文目录"><h2>本文目录</h2><ol><li><a href="#目标用户">目标用户</a></li><li><a href="#核心问题">核心问题</a></li><li><a href="#学习目标">学习目标</a></li><li><a href="#范围">范围</a></li><li><a href="#关键假设">关键假设</a></li><li><a href="#需要你决定的事项">需要你决定的事项</a></li><li><a href="#设计决策记录">设计决策记录</a></li></ol></nav><p><strong>项目名（暂定）</strong>：关于死亡的三件事。名称只描述三个主题，不暗示任何态度；定名前做一次名称测试。</p>
+<p><strong>一句话</strong>：一个面向成年公众的中文网站，让读者在一次自主浏览中，分清关于遗憾、临终与死亡终结的四类内容，理解每条陈述和每个故事的适用边界，然后自己决定接下来做什么。</p>
+<h2 id="目标用户">目标用户</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>谁</th>
+<th>需要特别注意的地方</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>首要</td>
+<td>主动想了解死亡的成年人</td>
+<td>情境差别很大：有人在思考人生，有人在照护家人，有人刚失去亲人</td>
+</tr>
+<tr class="even">
+<td>其中高敏感</td>
+<td>正在照护临终家人的人；近期丧亲者</td>
+<td>他们是最需要信息的人，也最容易被不当内容刺伤</td>
+</tr>
+<tr class="odd">
+<td>次要</td>
+<td>安宁疗护、医务社工、志愿者</td>
+<td>可能会把网站作为“给家属的补充阅读”；网站不是专业工具</td>
+</tr>
+<tr class="even">
+<td>不面向</td>
+<td>未成年人；以诊疗为目的的患者；处于急性心理危机的人</td>
+<td>分别需要另行设计、就医、危机干预服务。网站只做转介</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="核心问题">核心问题</h2>
+<p>读者带着三个问题来：<strong>人临终时会遗憾什么？临终是什么样子？死了之后呢？</strong></p>
+<p>网站的任务不是给出三个答案，而是让读者带着<strong>更有边界的理解</strong>离开：知道哪些是事实、是谁的经历、是哪种信念；知道每条说法适用于谁；知道自己可以继续看、换个问题，或者停下来。</p>
+<h2 id="学习目标">学习目标</h2>
+<p>一次自主浏览之后，读者能够：</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>目标</th>
+<th>怎样检验</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LO1</td>
+<td><strong>分清内容性质</strong>：对一段没见过的材料，说出它属于哪一类，并说出依据</td>
+<td>标签迁移任务</td>
+</tr>
+<tr class="even">
+<td>LO2</td>
+<td><strong>读懂一个遗憾</strong>：对一个具体的遗憾故事，说出当时有什么选择和限制、当事人现在怎么理解、哪些还能回应、哪些无法改变；并指出这是一个人的经历</td>
+<td>复述任务、误解检查题</td>
+</tr>
+<tr class="odd">
+<td>LO3</td>
+<td><strong>理解临终表现</strong>：说出临终变化因人而异、没有统一时间表；知道征象不能用来自行判断；说出至少两件身边人可以做的事</td>
+<td>情境题</td>
+</tr>
+<tr class="even">
+<td>LO4</td>
+<td><strong>理解死亡的终结</strong>：区分医学说明、关系与社会影响、宗教哲学解释三类陈述；各举一例“可证实、存在争议、目前无法回答”</td>
+<td>分类题</td>
+</tr>
+<tr class="odd">
+<td>LO5</td>
+<td><strong>掌控自己的节奏</strong>：能自己展开细节、跳过、暂停、离开；能找到来源和支持资源</td>
+<td>可用性任务</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>网站不设情绪目标。</strong> 不要求读者释然、原谅、积极或接受某种人生观，也不检验他们是否如此。</p>
+<h2 id="范围">范围</h2>
+<p><strong>首版要做</strong></p>
+<ul>
+<li>内容阅读：三个主题共约 14 节，另有一个独立的科学专题。</li>
+<li>来源查阅：每处事实陈述后面有“来源”按钮；有可检索的来源中心。</li>
+<li>自主反思：每节末有供思考的问题；可选的、只保存在本机的笔记。</li>
+<li>自主控制：跳过、暂停、离开、减少动态、纯文字、字号。</li>
+<li>支持资源页；“关于本站”与审阅记录。</li>
+</ul>
+<p><strong>首版不做</strong></p>
+<ul>
+<li>诊断、预后判断，以及个体化的医疗、法律、心理建议。</li>
+<li>危机干预；账号与云同步；评论与社区；打分与完成度。</li>
+<li>临终声音示例；AI 问答；分享功能；未成年人内容。</li>
+<li>任何“治疗悲伤”“减轻死亡焦虑”之类的表述，除非日后有本项目的效果研究支持。</li>
+</ul>
+<h2 id="关键假设">关键假设</h2>
+<p>“已核实”指有可打开的来源；“待验证”指目前只是推断，需要用访谈或测试回答。</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>假设</th>
+<th>它决定了什么</th>
+<th>当前状态</th>
+<th>怎样验证</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A-1</td>
+<td>读者是主动前来的成年人，多数处于可以承受的状态</td>
+<td>不设强制的警示门槛，只在敏感内容前给出可选预告</td>
+<td>待验证</td>
+<td>首次访问时的自评；测试中记录困扰的发生率</td>
+</tr>
+<tr class="even">
+<td>A-2</td>
+<td>多数人独自、在手机上、用零碎时间阅读</td>
+<td>每节 3–5 分钟能读完；阅读位置保存在本机</td>
+<td>待验证</td>
+<td>测试中的设备分布与访谈；不靠追踪脚本</td>
+</tr>
+<tr class="odd">
+<td>A-3</td>
+<td>默认情境是中国大陆</td>
+<td>法律与医疗信息默认大陆，港台等地单列</td>
+<td><strong>需你确认</strong></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>A-4</td>
+<td>读者没有医学和哲学背景</td>
+<td>不使用未解释的术语；每节先给一句话回答</td>
+<td>待验证</td>
+<td>非专业读者可读性审阅</td>
+</tr>
+<tr class="odd">
+<td>A-5</td>
+<td>四类内容标签能被普通读者学会，并用到没见过的材料上</td>
+<td>全站使用同一套标签</td>
+<td>待验证</td>
+<td>标签迁移任务</td>
+</tr>
+<tr class="even">
+<td>A-6</td>
+<td>读者接受“中文说明 + 外文原文链接”的来源形式</td>
+<td>来源页提供中文摘要并附原文</td>
+<td>待验证</td>
+<td>来源查阅任务</td>
+</tr>
+<tr class="odd">
+<td>A-7</td>
+<td>关键事实都有可公开追溯的来源</td>
+<td>内容范围由证据决定，找不到依据的就不写</td>
+<td>部分核实：证据表 51 条，多数只读了摘要</td>
+<td>按 02 的缺口清单补齐</td>
+</tr>
+<tr class="even">
+<td>A-8</td>
+<td>真实故事能取得当事人授权</td>
+<td>主题一的叙述由项目自己访谈获得</td>
+<td>未验证，是主要风险</td>
+<td>访谈试招</td>
+</tr>
+<tr class="odd">
+<td>A-9</td>
+<td>小团队能维持内容更新</td>
+<td>首版规模与更新频率</td>
+<td><strong>需你确认</strong>：按 2–3 名核心成员加兼职审阅人估算</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>A-10</td>
+<td>读者不需要账号和跨设备同步</td>
+<td>首版不做账号，笔记只存本机</td>
+<td>待验证</td>
+<td>测试中询问</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="需要你决定的事项">需要你决定的事项</h2>
+<ol type="1">
+<li>默认地区是否为中国大陆（A-3）。</li>
+<li>团队规模与可投入的时间（A-9）。</li>
+<li>四类内容的第四种命名：原称“医学事实”，建议扩展为“事实·研究”，以容纳法律和心理学研究（见 02 的 ED-3）。</li>
+<li>06 中各项通过阈值是否采用建议值。</li>
+</ol>
+<h2 id="设计决策记录">设计决策记录</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>解决什么问题</th>
+<th>依据</th>
+<th>取舍</th>
+<th>怎样验证</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PD-1</td>
+<td>用“学习目标”定义成功，而不是阅读量或满意度</td>
+<td>满意度不能说明读者是否理解了</td>
+<td>放弃容易汇报的漂亮指标</td>
+<td>只用理解测验和任务结果判断成败</td>
+</tr>
+<tr class="even">
+<td>PD-2</td>
+<td>不设情绪结果目标</td>
+<td>哀伤反应的模式不止一种（D-08）；把某种反应当成“必经之路”受到研究者的批评（D-09）</td>
+<td>放弃“感动”“治愈”带来的传播优势</td>
+<td>立场感知题：读者是否觉得网站要求他们怎么想</td>
+</tr>
+<tr class="odd">
+<td>PD-3</td>
+<td>首版不提供账号，笔记只存本机</td>
+<td>讨论死亡和遗憾的笔记高度私密</td>
+<td>换设备后笔记不同步</td>
+<td>测试中确认读者理解并接受这一点</td>
+</tr>
+<tr class="even">
+<td>PD-4</td>
+<td>科学专题独立成篇，不与“身后”内容混写</td>
+<td>寿命上限是可检验的科学争论；死后是否存在无法回答</td>
+<td>多一个入口，多一份维护</td>
+<td>分类题：读者是否把科学结论误当成对“身后”的回答</td>
+</tr>
+</tbody>
+</table></div>
+</article></div>
+</main>
+<footer class="footer"><div class="wrap wrap--narrow">
+<ul class="footer-links"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul>
+<p>关于死亡的三件事 · 人类的遗憾、死亡的表现、死亡的终结。内容尚未经专业审阅；不提供医疗建议，也不能用来判断任何人的状况。</p>
+<p>没有账号，没有追踪脚本。阅读位置和笔记只保存在你自己的设备上。<a href="about.html#privacy">隐私说明</a></p>
+<p>核对日期：来源 2026-12-06；全球资源、GitHub 项目与影像 2026-12-13。</p>
+</div></footer>
+<div class="bar">
+<a class="bar-item" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a>
+<a class="bar-item" href="support.html">支持资源</a>
+<button type="button" class="bar-item" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button>
+</div>
+<dialog id="settings" class="sheet" aria-labelledby="settings-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="settings-title">设置</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭设置"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="field"><span class="fl" id="fl-theme">外观</span><div class="seg" role="group" aria-labelledby="fl-theme"><label><input type="radio" name="d3-theme" value="system" data-set="theme"><span>跟随系统</span></label><label><input type="radio" name="d3-theme" value="light" data-set="theme"><span>浅色</span></label><label><input type="radio" name="d3-theme" value="dark" data-set="theme"><span>深色</span></label></div></div><div class="field"><span class="fl" id="fl-motion">动效</span><div class="seg" role="group" aria-labelledby="fl-motion"><label><input type="radio" name="d3-motion" value="system" data-set="motion"><span>跟随系统</span></label><label><input type="radio" name="d3-motion" value="reduce" data-set="motion"><span>减少动态</span></label></div></div><div class="field"><span class="fl" id="fl-font">字号</span><div class="seg" role="group" aria-labelledby="fl-font"><label><input type="radio" name="d3-font" value="system" data-set="font"><span>标准</span></label><label><input type="radio" name="d3-font" value="large" data-set="font"><span>大</span></label><label><input type="radio" name="d3-font" value="larger" data-set="font"><span>特大</span></label></div></div><div class="field"><label class="switch"><input type="checkbox" data-set="plain"><span class="sw" aria-hidden="true"></span><b>纯文字模式</b></label><p class="small" style="margin:.5rem 0 0">去掉材质、阴影和颜色，只留文字、形状和边框。信息内容完全相同。</p></div><div class="field"><span class="fl">保存在这台设备上的内容</span><p class="small" style="margin:0 0 .7rem">阅读位置、写给自己的笔记、看过的来源和这些设置，只保存在这台设备的这个浏览器里，不会上传。</p><button type="button" class="btn btn--plain btn--danger" data-clear>清除本机数据</button></div></div></dialog><dialog id="source" class="sheet" aria-labelledby="source-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="source-title">来源</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>在阅读页点句子后面的“来源”按钮，这里会显示这条说法的出处、适用范围和核对情况。</p><p><a href="sources.html">全部依据都列在来源中心</a>。</p></div></dialog><dialog id="menu" class="sheet" aria-labelledby="menu-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="menu-title">目录</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="menu-list"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul></div></dialog>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

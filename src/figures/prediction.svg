@@ -1,0 +1,29 @@
+<svg viewBox="0 0 760 262" role="img" aria-labelledby="fig-pred-t fig-pred-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="fig-pred-t">医生的预测与实际生存期</title>
+  <desc id="fig-pred-d">横向柱状图。医生预测的生存期中位数是 42 天，患者实际的中位数是 29 天。只有四分之一的预测误差在一周以内，27% 的预测高估至少四周。</desc>
+  <g class="fig-axis" font-size="13">
+    <line x1="96" y1="196" x2="704" y2="196" stroke="currentColor" stroke-opacity="0.25"/>
+    <g fill="currentColor" fill-opacity="0.55" text-anchor="middle">
+      <text x="96" y="218">0</text>
+      <text x="231" y="218">10</text>
+      <text x="366" y="218">20</text>
+      <text x="501" y="218">30</text>
+      <text x="636" y="218">40 天</text>
+    </g>
+    <g stroke="currentColor" stroke-opacity="0.12">
+      <line x1="231" y1="46" x2="231" y2="196"/>
+      <line x1="366" y1="46" x2="366" y2="196"/>
+      <line x1="501" y1="46" x2="501" y2="196"/>
+      <line x1="636" y1="46" x2="636" y2="196"/>
+    </g>
+  </g>
+  <g font-size="15">
+    <text x="84" y="76" text-anchor="end" fill="currentColor" fill-opacity="0.75">医生预测</text>
+    <rect x="96" y="52" width="567" height="44" rx="10" fill="var(--fill-hover, #e5e5ea)"/>
+    <text x="676" y="76" fill="currentColor" font-weight="600" font-size="17">42 天</text>
+    <text x="84" y="146" text-anchor="end" fill="currentColor" fill-opacity="0.75">实际情况</text>
+    <rect x="96" y="122" width="392" height="44" rx="10" fill="var(--accent, #0071e3)"/>
+    <text x="501" y="146" fill="currentColor" font-weight="600" font-size="17">29 天</text>
+  </g>
+  <text x="96" y="248" font-size="13.5" fill="currentColor" fill-opacity="0.6">只有 25% 的预测误差在一周以内；27% 的预测高估至少四周。</text>
+</svg>

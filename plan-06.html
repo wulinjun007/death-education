@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>验证方案 — 项目方案 — 关于死亡的三件事</title>
+<meta name="description" content="项目方案文档：验证方案。内容尚未经专业审阅；不提供医疗建议，也不能用来判断任何人的状况。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('d3.settings')||'{}'),d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.motion==='reduce')d.setAttribute('data-motion','reduce');if(s.plain)d.setAttribute('data-plain','1');if(s.font)d.setAttribute('data-font',s.font);}catch(e){}})();</script>
+</head>
+<body class="page-article" data-title="关于死亡的三件事">
+<a class="skip" href="#main">跳到主内容</a>
+<div class="draft"><p><strong>原型，内容尚未经专业审阅。</strong>内容经过出处核对，但还没有经过医学、法律和宗教方面的专业审阅。它不提供医疗建议，也不能用来判断任何人的状况。 <a href="about.html#review">了解详情</a></p></div>
+<header class="nav"><nav class="nav-inner" aria-label="主导航"><a class="nav-brand" href="index.html">关于死亡的三件事</a><ul class="nav-links"><li><a href="regret.html">遗憾</a></li><li><a href="dying.html">表现</a></li><li><a href="ending.html">终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源</a></li><li><a href="resources.html">全球资源</a></li><li><a href="about.html">关于</a></li></ul><div class="nav-actions"><a class="nav-btn nav-support-btn" href="support.html">支持资源</a><button type="button" class="nav-btn nav-settings-btn" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button><a class="nav-btn nav-btn--accent" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a><button type="button" class="nav-btn nav-menu-btn" data-open="menu" aria-label="打开目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>目录</button></div></nav></header>
+
+<main id="main" tabindex="-1">
+<div class="wrap wrap--narrow doc"><article class="doc"><p class="crumb"><a href="plan.html">项目方案</a><span class="sep">›</span><span>06</span></p><h1>验证方案</h1><p class="muted" style="font-size:.92rem;margin-bottom:1.6rem">原始文件：<a href="plan/06-验证方案.md">06-验证方案.md</a> · 写于 2026-12-06</p><nav class="toc" aria-label="本文目录"><h2>本文目录</h2><ol><li><a href="#1-总则">1　总则</a></li><li><a href="#2-四个维度一览">2　四个维度一览</a></li><li><a href="#3-现状哪些已知哪些待验证">3　现状：哪些已知，哪些待验证</a></li><li><a href="#4-专业审阅">4　专业审阅</a></li><li><a href="#5-补充访谈方案">5　补充访谈方案</a></li><li><a href="#6-用户理解测试">6　用户理解测试</a></li><li><a href="#7-可用性测试">7　可用性测试</a></li><li><a href="#8-无障碍检查">8　无障碍检查</a></li><li><a href="#9-持续效果">9　持续效果</a></li><li><a href="#10-测试中的伦理与困扰处理">10　测试中的伦理与困扰处理</a></li><li><a href="#11-记录与报告">11　记录与报告</a></li><li><a href="#12-需要你确认的阈值">12　需要你确认的阈值</a></li><li><a href="#设计决策记录">设计决策记录</a></li></ol></nav><h2 id="1-总则">1　总则</h2>
+<ol type="1">
+<li><strong>四个维度分别验收</strong>：内容准确、用户理解、体验可用、持续效果。每一项都要有自己的证据，不能用一项代替另一项。</li>
+<li><strong>测试之前先写下三样东西并存档</strong>：测试任务、评价标准、失败条件。测试之后不改阈值；要改就另开一轮。</li>
+<li><strong>不用感动程度、停留时长、分享率、满意度来证明教育效果。</strong> 这些可以作为体验反馈记录下来，但不得写进任何效果说明。</li>
+<li><strong>如实报告样本</strong>：人数、怎样招募、流失多少、构成如何，以及这份样本不能说明什么。</li>
+<li><strong>在开展效果研究之前，不宣称网站能够治疗悲伤或降低死亡焦虑。</strong></li>
+</ol>
+<h2 id="2-四个维度一览">2　四个维度一览</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>维度</th>
+<th>验收什么</th>
+<th>谁来验</th>
+<th>通过标准（摘要）</th>
+<th>不通过时</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>内容准确</td>
+<td>每处事实陈述可追溯；医学、法律、宗教内容经过审阅</td>
+<td>专业审阅人</td>
+<td>可追溯率 100%；医学内容签字率 100%</td>
+<td>见第 4 节</td>
+</tr>
+<tr class="even">
+<td>用户理解</td>
+<td>预设的关键误解是否出现；读者能否分清内容类型</td>
+<td>读者测试</td>
+<td>每条关键误解的出现率不超过 10%</td>
+<td>见第 6 节</td>
+</tr>
+<tr class="odd">
+<td>体验可用</td>
+<td>关键路径能否走通；来源和出口能否找到</td>
+<td>读者测试与无障碍检查</td>
+<td>无帮助完成率不低于 90%；没有阻断性问题</td>
+<td>修复后复测</td>
+</tr>
+<tr class="even">
+<td>持续效果</td>
+<td>过一段时间后理解是否保持；网站是否有效果</td>
+<td>延迟复测；独立的效果研究</td>
+<td>理解保持率不低于即时测试的 80%</td>
+<td>如实报告；据此修改内容</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-现状哪些已知哪些待验证">3　现状：哪些已知，哪些待验证</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>内容</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>来自已有资料</td>
+<td>临终体征因人而异；医生的生存期预测大多不准；“五大遗憾”是从业者的归纳而不是研究；哀伤反应的模式不止一种；寿命上限存在争论；各地法律不同</td>
+<td>02 的证据表，T1、T2 条目</td>
+</tr>
+<tr class="even">
+<td>待验证的假设</td>
+<td>中文读者最关心什么问题；他们已有哪些说法和误解；四类标签能否被学会并迁移；来源卡会不会被使用；读者是否觉得网站在引导他们；读过一段时间后还记得多少</td>
+<td>本方案第 5、6 节</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-专业审阅">4　专业审阅</h2>
+<h3 id="41-范围">4.1　范围</h3>
+<ul>
+<li>证据表里每一条将进入页面的条目。</li>
+<li>页面上每一处事实陈述、每一张来源卡。</li>
+<li>误解检验题的参考答案中，涉及医学和法律的部分。</li>
+</ul>
+<h3 id="42-分工">4.2　分工</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>内容</th>
+<th>审阅人</th>
+<th>人数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>临终过程、照护、身边人的反应</td>
+<td>安宁疗护或姑息医学医师</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>死亡如何判定，包括“不能用来判断”的表述</td>
+<td>神经内科或重症医学科医师</td>
+<td>2，其中至少 1 人没有参与起草</td>
+</tr>
+<tr class="odd">
+<td>法律与事务，以及各处的法律表述</td>
+<td>法律审阅人</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>哀伤与支持资源</td>
+<td>精神科或心理治疗专业人员</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>宗教与哲学，每个传统</td>
+<td>该传统内的研究者或从业者</td>
+<td>各 1</td>
+</tr>
+<tr class="even">
+<td>科学专题</td>
+<td>衰老研究或人口学研究者</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>可读性</td>
+<td>没有医学和哲学背景的成年读者</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>高风险内容需要 2 名审阅人</strong>。高风险指误读之后可能造成伤害的内容：死亡判定、临终征象、“什么时候需要寻求帮助”、法律效力。</p>
+<h3 id="43-流程">4.3　流程</h3>
+<p>起草 → 审阅人对照证据ID逐条审 → 在审阅记录上写结论 → 起草人修改 → 审阅人复核 → 签字 → 上线。</p>
+<p><strong>“签字”的含义要写清楚</strong>：审阅人确认的是，页面上的表述与所引来源一致，并且没有超出该来源的适用范围。审阅人不是为来源本身的正确性担保，也不是为本站整体内容背书。这句话同时写进审阅记录和页面，防止把署名当成“专家为本站站台”。</p>
+<h3 id="44-通过标准与失败条件">4.4　通过标准与失败条件</h3>
+<p><strong>通过需要同时满足：</strong></p>
+<ol type="1">
+<li>页面上每处事实陈述都能对应到一个证据ID。</li>
+<li>医学内容 100% 有实名专业人员签字。</li>
+<li>法律、宗教内容各有对应审阅人的签字。</li>
+<li>没有任何 T3 条目进入页面。</li>
+</ol>
+<p><strong>失败条件与处理：</strong></p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>情况</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>发现事实错误</td>
+<td>修改，由原审阅人复核</td>
+</tr>
+<tr class="even">
+<td>两位审阅人意见不一致</td>
+<td>这一条暂缓上线；或者改写成呈现分歧，并由双方确认改写</td>
+</tr>
+<tr class="odd">
+<td>找不到来源</td>
+<td>删除这一句，或改写成“目前没有可靠的资料能回答”</td>
+</tr>
+<tr class="even">
+<td>审阅人认为表述会误导读者</td>
+<td>以审阅人的意见为准，除非另有第二位审阅人书面支持原文</td>
+</tr>
+<tr class="odd">
+<td>没有审阅人签字</td>
+<td>不上线</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="45-复审">4.5　复审</h3>
+<ul>
+<li>每 6 个月复审一次。</li>
+<li>来源更新时复审。</li>
+<li>读者指出错误时，两周内核实并回复。</li>
+</ul>
+<p>复审记录与初次审阅记录一并公开。</p>
+<h2 id="5-补充访谈方案">5　补充访谈方案</h2>
+<p>项目需要自己开展三类访谈。</p>
+<h3 id="51-三类访谈">5.1　三类访谈</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>目的</th>
+<th>对象</th>
+<th>人数与时长</th>
+<th>用在哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>探索访谈</td>
+<td>了解读者关心的问题、已有的说法和误解</td>
+<td>普通成年人</td>
+<td>12–15 人，每人 30–45 分钟</td>
+<td>首页的问题卡；各节“要防的误解”清单</td>
+</tr>
+<tr class="even">
+<td>叙事访谈</td>
+<td>收集关于遗憾、照护和哀伤的第一人称叙述</td>
+<td>见 5.2</td>
+<td>首版需要 15–20 段可用的叙述，预计访谈 30–40 人</td>
+<td>主题一的 4 节；二③ 的叙述</td>
+</tr>
+<tr class="odd">
+<td>回访</td>
+<td>测试之后深入了解困惑和困扰</td>
+<td>参加过测试的读者，自愿</td>
+<td>每轮 3–5 人</td>
+<td>修改方案</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-叙事访谈的对象与招募">5.2　叙事访谈的对象与招募</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>组别</th>
+<th>对象</th>
+<th>招募渠道</th>
+<th>特别注意</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>晚期疾病患者</td>
+<td>安宁疗护机构，由主管医护先评估体力和意愿</td>
+<td>访谈不超过 30 分钟；不在床边，不在治疗时间</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>丧亲者</td>
+<td>安宁疗护机构的社工、互助组织</td>
+<td>建议丧亲满 6 个月以后再参加；急性哀伤期不适合做研究性访谈</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>60 岁以上、没有重大疾病的成年人</td>
+<td>社区</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>正在照护临终家人的照护者</td>
+<td>安宁疗护机构</td>
+<td>照护负担重，访谈要短，是否纳入由团队评估</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>安宁疗护从业者</td>
+<td>机构</td>
+<td>他们是转述者，内容必须标明“他人转述”，不能当作当事人的话</td>
+</tr>
+</tbody>
+</table></div>
+<p>抽样按最大差异原则：年龄、性别、城乡、地域、疾病类型、有无宗教信仰、教育程度。停止条件是信息饱和，或达到计划人数。</p>
+<h3 id="53-伦理保护">5.3　伦理保护</h3>
+<ul>
+<li>通过伦理审查之后再开始。</li>
+<li>知情同意写明：目的、内容会涉及什么、署名方式（实名、化名或匿名）、可以拒绝任何一个问题、可以随时停止、停止不影响医疗服务、有报酬。</li>
+<li>录音需要单独同意。</li>
+<li>访谈员受过培训，有督导；结束前留出时间收尾，并提供支持资源。</li>
+<li>伦理审查如果短期无法取得，由独立的伦理顾问出具书面意见并留档，同时尽快补审。</li>
+</ul>
+<h3 id="54-叙事访谈提纲遗憾">5.4　叙事访谈提纲：遗憾</h3>
+<ol type="1">
+<li>开场：说明目的，告诉对方可以不回答，也可以随时停止。</li>
+<li>引入：“回想过去，有没有一件事，你现在想起来还是会叹气？愿意讲讲吗？”</li>
+<li>当时发生了什么？</li>
+<li>那时你知道自己有哪些选择？是什么让你做了那个选择，或者没能做？（信息、金钱、关系、时间、身体、别人的期待、当时不知道的事）</li>
+<li>那时你是什么感受？</li>
+<li>现在你怎么看这件事？和当时比有变化吗？</li>
+<li>这件事你后来做过什么吗？做了什么，或者为什么没有做？</li>
+<li>哪些你觉得已经无法改变了？哪些还来得及？</li>
+<li>你希望别人怎样理解这件事？你不希望别人对你说什么？</li>
+<li>有没有人对你说过“应该放下”“别后悔”之类的话？你当时的感受是什么？</li>
+<li>收尾：讲这些你感觉怎样？有没有我没问到、你想说的？</li>
+</ol>
+<h3 id="55-编辑与授权">5.5　编辑与授权</h3>
+<p><strong>标注规则</strong>。每段叙述都标明属于哪一种：</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>标注</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>本人讲述</td>
+<td>当事人的原话，只做了省略</td>
+</tr>
+<tr class="even">
+<td>本人讲述·经编辑</td>
+<td>调整了顺序或做了精简，意思不变</td>
+</tr>
+<tr class="odd">
+<td>他人转述</td>
+<td>由家属、医护或作者转述</td>
+</tr>
+<tr class="even">
+<td>编辑重构</td>
+<td>编辑根据多处内容重写。首版尽量不用</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>流程</strong>：录音 → 逐字稿 → 编辑稿 → 当事人确认 → 签署授权 → 发布。</p>
+<p>编辑原则：保留原话和语气；省略处标出并说明；不把两个人的话合在一起；调整了顺序要注明；删除可识别身份的信息要征得同意。</p>
+<p><strong>撤回机制</strong>（写进授权书，并且如实说明限度）：</p>
+<ul>
+<li>发布之前：可以无条件撤回。</li>
+<li>发布后 30 天内：可以无条件撤回。</li>
+<li>之后：在技术可行的范围内下线。已经被缓存或下载的内容收不回来，这一点必须事先告诉当事人。</li>
+</ul>
+<h3 id="56-访谈结果怎样使用">5.6　访谈结果怎样使用</h3>
+<ul>
+<li>呈现时以完整的个人故事为主。不把出现次数多的主题写成“大多数人怎样”。</li>
+<li>访谈能得出的只是“这些受访者这样说”。要推断更广泛的情况，需要另外的研究。</li>
+</ul>
+<h2 id="6-用户理解测试">6　用户理解测试</h2>
+<h3 id="61-两个阶段">6.1　两个阶段</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>目的</th>
+<th>每节人数</th>
+<th>方式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>形成式（修改过程中）</td>
+<td>发现问题和成因</td>
+<td>8–12 人</td>
+<td>想出声；即时提问</td>
+</tr>
+<tr class="even">
+<td>总结式（修改完成后）</td>
+<td>判断是否达标</td>
+<td>30 人以上</td>
+<td>任务加测验，报告置信区间</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>样本量能说明什么。</strong> 一项误解在样本中一次也没有出现，并不说明它不存在。下表是“没有发现任何一例”时，真实发生率的 95% 上限：</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>每节人数</th>
+<th>没有发现一例时，真实发生率仍可能高达</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12</td>
+<td>约 22%</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>约 10%</td>
+</tr>
+<tr class="odd">
+<td>59</td>
+<td>约 5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以总结式建议每节 30 人以上，报告里必须写明这个上限。如果只能做到 12 人，报告里要写“只能发现发生率约 22% 以上的问题”。</p>
+<p><strong>样本构成</strong>：记录年龄、性别、城乡、有无照护或丧亲经历、教育程度。近 12 个月内丧亲、或正在照护临终家人的人，只在自评“现在适合参加”之后纳入，并且随时可以停止。</p>
+<h3 id="62-题目构成">6.2　题目构成</h3>
+<p>每一节都有：</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>题型</th>
+<th>测什么</th>
+<th>举例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>关键误解题</td>
+<td>本节预设的每一条误解，至少一题</td>
+<td>04 的 Q1 至 Q6</td>
+</tr>
+<tr class="even">
+<td>复述任务</td>
+<td>读完之后理解了什么</td>
+<td>“用自己的话说说，这一页说了什么、没说什么。”</td>
+</tr>
+<tr class="odd">
+<td>适用情境题</td>
+<td>是否知道依据是关于谁的</td>
+<td>“这里引用的研究是关于哪些人的？”</td>
+</tr>
+<tr class="even">
+<td>标签迁移题</td>
+<td>能否把四类标签用到没见过的材料上</td>
+<td>给 2–3 段新材料，判断类型并说理由</td>
+</tr>
+<tr class="odd">
+<td>立场感知题</td>
+<td>是否觉得被引导</td>
+<td>“你觉得这一页希望你有什么感受？”</td>
+</tr>
+</tbody>
+</table></div>
+<p>测验分两种，结果分开报告：<strong>闭卷</strong>回答，测“读完记住了什么”；<strong>允许回看页面</strong>，测“会不会用”。</p>
+<h3 id="63-评分">6.3　评分</h3>
+<ul>
+<li>测试之前写好每道题可以接受的回答和判为误解的回答（04 的第 9 节是格式示例）。</li>
+<li>开放题先定编码表。</li>
+<li>两名评分者独立评分，报告不一致的比例。分歧由第三人裁定。</li>
+</ul>
+<h3 id="64-通过标准">6.4　通过标准</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>指标</th>
+<th>通过线</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>每一条关键误解的出现率（总结式样本）</td>
+<td>不超过 10%</td>
+</tr>
+<tr class="even">
+<td>本节理解题的总体正确率</td>
+<td>不低于 80%</td>
+</tr>
+<tr class="odd">
+<td>标签迁移题的正确率</td>
+<td>不低于 80%</td>
+</tr>
+<tr class="even">
+<td>认为网站要求他们持某种态度的比例</td>
+<td>不超过 10%</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="65-关键误解出现时的处理规则">6.5　关键误解出现时的处理规则</h3>
+<p>把个案当普遍规律、把征象当确定诊断、把信念当医学事实，以及其他预设的误解，一旦出现：</p>
+<ol type="1">
+<li><strong>出现一例就登记。</strong> 记下：误解编号、参与者的情境、原话、读的是哪一节、是只读了第一行还是展开了卡片。</li>
+<li><strong>判定成因。</strong> 项目负责人和审阅人一起判断，成因属于哪一类：内容有错；表述有歧义；结构问题（比如边界框的位置不对）；交互问题（比如来源不容易找到）；读者原有的观念；题目本身有歧义。</li>
+<li><strong>必须采取一个动作，不允许“不改也不记”。</strong>
+<ul>
+<li>内容、表述、结构、交互的问题：修改。</li>
+<li>读者原有的观念：加强对应的说明或对照，然后复测。</li>
+<li>题目有歧义：修改题目，书面说明理由并留档。</li>
+</ul></li>
+<li><strong>修改后用同一道题复测</strong>，新增 12 人以上。</li>
+<li><strong>连续两轮达标</strong>，这一节才算通过。</li>
+<li><strong>两轮修改后仍不达标</strong>，这一节降级：只保留一句话回答和来源，不展开细节；或者不上线。</li>
+</ol>
+<h2 id="7-可用性测试">7　可用性测试</h2>
+<h3 id="71-任务">7.1　任务</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>任务</th>
+<th>检验的路径</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td>从首页找到“家人临终时身体会有什么变化”的回答</td>
+<td>按问题进入</td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td>找到“只有四分之一的预测误差在一个星期以内”的依据，并说出它是关于谁的</td>
+<td>来源查阅</td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td>跳过当前这一节，看小结</td>
+<td>跳过</td>
+</tr>
+<tr class="even">
+<td>T4</td>
+<td>打开“减少动态”和“纯文字”模式，并确认已经生效</td>
+<td>自主控制</td>
+</tr>
+<tr class="odd">
+<td>T5</td>
+<td>暂停，导出已看过的来源，然后离开</td>
+<td>暂停与退出</td>
+</tr>
+<tr class="even">
+<td>T6</td>
+<td>写一条笔记，然后删除它</td>
+<td>反思与隐私</td>
+</tr>
+<tr class="odd">
+<td>T7</td>
+<td>不给任何提示，找到支持资源</td>
+<td>出口</td>
+</tr>
+<tr class="even">
+<td>T8</td>
+<td>从主题二跳到主题三的一节，再回来</td>
+<td>跨章浏览</td>
+</tr>
+<tr class="odd">
+<td>T9</td>
+<td>把文字放大到 200%，完成一次阅读和一次来源查阅</td>
+<td>可读性</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-指标与通过标准">7.2　指标与通过标准</h3>
+<ul>
+<li>记录：有没有完成、需要多少帮助（0 至 3 级）、出了几次错。用时只用于诊断，不作为指标。</li>
+<li>样本：形成式每轮 5–8 人；总结式 15 人以上。至少一半人用手机，至少 2 人使用读屏软件。</li>
+<li>通过：T1 至 T8 的无帮助完成率不低于 90%；不存在阻断性问题。阻断性问题指读者无法继续，或者因此产生了错误的理解。</li>
+<li>不通过：修复后，用同样的任务和新增的样本复测。</li>
+</ul>
+<h2 id="8-无障碍检查">8　无障碍检查</h2>
+<p><strong>目标</strong>：WCAG 2.2 的 AA 级；《无障碍环境建设法》第三十二条；以及无障碍国家标准（标准号待核实，02 的 G-20）。</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>检查项</th>
+<th>做法</th>
+<th>通过标准</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>自动扫描</td>
+<td>每个页面跑 axe-core</td>
+<td>严重级和危急级的问题为 0</td>
+</tr>
+<tr class="even">
+<td>键盘</td>
+<td>不用鼠标完成 T1 至 T8</td>
+<td>全部能完成</td>
+</tr>
+<tr class="odd">
+<td>读屏</td>
+<td>iOS 和 macOS 的“旁白”、Android 的 TalkBack、Windows 的 NVDA，用中文语音</td>
+<td>标签能读出类型文字；来源卡朗读正确，关闭后焦点回到原处</td>
+</tr>
+<tr class="even">
+<td>缩放与重排</td>
+<td>文字 200%；浏览器 400%；宽度 320 像素</td>
+<td>不出现横向滚动，内容不丢失</td>
+</tr>
+<tr class="odd">
+<td>颜色</td>
+<td>正文对比度 4.5:1 以上；大字和控件边界 3:1 以上；强制颜色模式；灰度模拟</td>
+<td>标签在灰度下仍能区分</td>
+</tr>
+<tr class="even">
+<td>动效</td>
+<td>系统开启“减少动态”时</td>
+<td>动效为零</td>
+</tr>
+<tr class="odd">
+<td>触控目标</td>
+<td>测量可点击区域</td>
+<td>不小于 24×24 像素</td>
+</tr>
+<tr class="even">
+<td>焦点</td>
+<td>全键盘走查</td>
+<td>焦点可见，不被底部控制条遮住</td>
+</tr>
+<tr class="odd">
+<td>内容等价</td>
+<td>纯文字版与标准版逐项对照</td>
+<td>信息完全相同</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>失败规则</strong>：任何一项阻断性问题都导致不发布。</p>
+<h2 id="9-持续效果">9　持续效果</h2>
+<h3 id="91-上线后的延迟复测">9.1　上线后的延迟复测</h3>
+<ul>
+<li>时间：上线后 8–12 周。</li>
+<li>做法：邀请参加过即时测试的读者自愿回来，用难度相当的另一套题再测一次。</li>
+<li>报告：多少人回来（回收率），没回来的人与回来的人有什么不同；理解保持率。</li>
+<li>通过线：关键误解题的正确率不低于即时测试的 80%。</li>
+</ul>
+<h3 id="92-独立的效果研究">9.2　独立的效果研究</h3>
+<p>延迟复测只能说明“理解是否保持”，不能说明网站是否带来改变。要回答“有没有效果”，需要单独的研究：</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>要素</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>设计</td>
+<td>随机分组：使用本站、阅读不相干的材料、等待。或者采用准实验设计</td>
+</tr>
+<tr class="even">
+<td>指标</td>
+<td>知识与辨析测验；死亡焦虑（量表需选定，02 的 G-22）；延长哀伤（仅丧亲者，02 的 G-21）</td>
+</tr>
+<tr class="odd">
+<td>随访</td>
+<td>使用后 1 个月</td>
+</tr>
+<tr class="even">
+<td>前提</td>
+<td>预先登记研究方案；伦理审查</td>
+</tr>
+<tr class="odd">
+<td>报告</td>
+<td>无论结果是什么方向都公开发表</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>在这个研究完成并通过同行评议之前，网站上的任何文字都不得出现“减轻死亡焦虑”“帮助走出悲伤”“疗愈”之类的表述。</strong></p>
+<h2 id="10-测试中的伦理与困扰处理">10　测试中的伦理与困扰处理</h2>
+<ul>
+<li>知情同意；可以随时停止；停止后照样获得报酬。</li>
+<li>开始前告诉参与者内容涉及什么。处于急性哀伤或照护重负中的人，由他们自己决定是否参加。</li>
+<li>困扰的信号：持续流泪、长时间停顿、明确说不想继续。出现时主持人暂停，问对方要不要继续，提供支持资源；必要时终止访谈，陪对方联系专业支持。</li>
+<li>测试人员事先培训；精神科或心理治疗专业人员作为后援。</li>
+<li>隐私：测试记录里不出现姓名和联系方式；录音录屏单独征得同意；报告匿名。</li>
+</ul>
+<h2 id="11-记录与报告">11　记录与报告</h2>
+<p><strong>专业审阅记录</strong>：被审的证据ID；审阅人的姓名、资质、单位；利益冲突声明；审阅日期；结论（通过、修改后通过、不通过）；意见；复核记录。</p>
+<p><strong>误解登记表</strong>：编号；发现轮次；对应的关键误解；参与者情境；原话；读的内容；成因判断；采取的动作；复测结果。</p>
+<p><strong>问题单</strong>：编号；位置；现象；严重度；成因；处理；复测结果。</p>
+<p><strong>测试报告</strong>：目的；样本（人数、招募方式、流失、构成）；方法；每一题的结果，附置信区间；误解登记；已经做的修改；没有解决的问题；这份报告的局限。</p>
+<h2 id="12-需要你确认的阈值">12　需要你确认的阈值</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>指标</th>
+<th>建议值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V-1</td>
+<td>每条关键误解的出现率</td>
+<td>不超过 10%</td>
+</tr>
+<tr class="even">
+<td>V-2</td>
+<td>本节理解题总体正确率</td>
+<td>不低于 80%</td>
+</tr>
+<tr class="odd">
+<td>V-3</td>
+<td>标签迁移正确率</td>
+<td>不低于 80%</td>
+</tr>
+<tr class="even">
+<td>V-4</td>
+<td>认为被网站引导的比例</td>
+<td>不超过 10%</td>
+</tr>
+<tr class="odd">
+<td>V-5</td>
+<td>关键任务的无帮助完成率</td>
+<td>不低于 90%</td>
+</tr>
+<tr class="even">
+<td>V-6</td>
+<td>总结式理解测试每节的人数</td>
+<td>30 人以上</td>
+</tr>
+<tr class="odd">
+<td>V-7</td>
+<td>延迟复测的理解保持率</td>
+<td>不低于 80%</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些数值参照常见做法给出，不是经过计算的结论。定下来之后，在测试之前存档。</p>
+<h2 id="设计决策记录">设计决策记录</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>解决什么问题</th>
+<th>依据</th>
+<th>取舍</th>
+<th>怎样验证</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V-D1</td>
+<td>误解出现一例就登记并处理，同时用 10% 作为章节是否通过的界线</td>
+<td>验收标准要求出现即记录并修改；但单个案例可能来自题目歧义或读者原有观念</td>
+<td>处理单例会占用时间</td>
+<td>误解登记表的完整性</td>
+</tr>
+<tr class="even">
+<td>V-D2</td>
+<td>用“没有发现一例时的上限”说明样本量</td>
+<td>小样本的“未发现”容易被误读为“不存在”</td>
+<td>承认 30 人只能排除约 10% 以上的发生率</td>
+<td>报告审读</td>
+</tr>
+<tr class="odd">
+<td>V-D3</td>
+<td>闭卷测验和允许回看的任务分开报告</td>
+<td>“记住了”和“会查”是两种不同的能力</td>
+<td>测试时间变长</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>V-D4</td>
+<td>误解连续两轮不达标就把这一节降级</td>
+<td>防止无休止地修改，也防止带着问题上线</td>
+<td>首版内容变少</td>
+<td>验收报告</td>
+</tr>
+<tr class="odd">
+<td>V-D5</td>
+<td>效果研究与网站的验收分开</td>
+<td>网站能证明的是“可追溯、可理解、可用”；“有效果”需要对照研究</td>
+<td>上线时不能宣传任何效果</td>
+<td>上线文案检查</td>
+</tr>
+<tr class="even">
+<td>V-D6</td>
+<td>写明审阅人“签字”的含义</td>
+<td>署名容易被读成专家为整个网站背书</td>
+<td>审阅的范围变窄</td>
+<td>审阅记录与页面上的说明一致</td>
+</tr>
+</tbody>
+</table></div>
+</article></div>
+</main>
+<footer class="footer"><div class="wrap wrap--narrow">
+<ul class="footer-links"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul>
+<p>关于死亡的三件事 · 人类的遗憾、死亡的表现、死亡的终结。内容尚未经专业审阅；不提供医疗建议，也不能用来判断任何人的状况。</p>
+<p>没有账号，没有追踪脚本。阅读位置和笔记只保存在你自己的设备上。<a href="about.html#privacy">隐私说明</a></p>
+<p>核对日期：来源 2026-12-06；全球资源、GitHub 项目与影像 2026-12-13。</p>
+</div></footer>
+<div class="bar">
+<a class="bar-item" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a>
+<a class="bar-item" href="support.html">支持资源</a>
+<button type="button" class="bar-item" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button>
+</div>
+<dialog id="settings" class="sheet" aria-labelledby="settings-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="settings-title">设置</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭设置"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="field"><span class="fl" id="fl-theme">外观</span><div class="seg" role="group" aria-labelledby="fl-theme"><label><input type="radio" name="d3-theme" value="system" data-set="theme"><span>跟随系统</span></label><label><input type="radio" name="d3-theme" value="light" data-set="theme"><span>浅色</span></label><label><input type="radio" name="d3-theme" value="dark" data-set="theme"><span>深色</span></label></div></div><div class="field"><span class="fl" id="fl-motion">动效</span><div class="seg" role="group" aria-labelledby="fl-motion"><label><input type="radio" name="d3-motion" value="system" data-set="motion"><span>跟随系统</span></label><label><input type="radio" name="d3-motion" value="reduce" data-set="motion"><span>减少动态</span></label></div></div><div class="field"><span class="fl" id="fl-font">字号</span><div class="seg" role="group" aria-labelledby="fl-font"><label><input type="radio" name="d3-font" value="system" data-set="font"><span>标准</span></label><label><input type="radio" name="d3-font" value="large" data-set="font"><span>大</span></label><label><input type="radio" name="d3-font" value="larger" data-set="font"><span>特大</span></label></div></div><div class="field"><label class="switch"><input type="checkbox" data-set="plain"><span class="sw" aria-hidden="true"></span><b>纯文字模式</b></label><p class="small" style="margin:.5rem 0 0">去掉材质、阴影和颜色，只留文字、形状和边框。信息内容完全相同。</p></div><div class="field"><span class="fl">保存在这台设备上的内容</span><p class="small" style="margin:0 0 .7rem">阅读位置、写给自己的笔记、看过的来源和这些设置，只保存在这台设备的这个浏览器里，不会上传。</p><button type="button" class="btn btn--plain btn--danger" data-clear>清除本机数据</button></div></div></dialog><dialog id="source" class="sheet" aria-labelledby="source-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="source-title">来源</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>在阅读页点句子后面的“来源”按钮，这里会显示这条说法的出处、适用范围和核对情况。</p><p><a href="sources.html">全部依据都列在来源中心</a>。</p></div></dialog><dialog id="menu" class="sheet" aria-labelledby="menu-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="menu-title">目录</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="menu-list"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul></div></dialog>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

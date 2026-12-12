@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>证据地图 — 项目方案 — 关于死亡的三件事</title>
+<meta name="description" content="项目方案文档：证据地图。内容尚未经专业审阅；不提供医疗建议，也不能用来判断任何人的状况。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('d3.settings')||'{}'),d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.motion==='reduce')d.setAttribute('data-motion','reduce');if(s.plain)d.setAttribute('data-plain','1');if(s.font)d.setAttribute('data-font',s.font);}catch(e){}})();</script>
+</head>
+<body class="page-article" data-title="关于死亡的三件事">
+<a class="skip" href="#main">跳到主内容</a>
+<div class="draft"><p><strong>原型，内容尚未经专业审阅。</strong>内容经过出处核对，但还没有经过医学、法律和宗教方面的专业审阅。它不提供医疗建议，也不能用来判断任何人的状况。 <a href="about.html#review">了解详情</a></p></div>
+<header class="nav"><nav class="nav-inner" aria-label="主导航"><a class="nav-brand" href="index.html">关于死亡的三件事</a><ul class="nav-links"><li><a href="regret.html">遗憾</a></li><li><a href="dying.html">表现</a></li><li><a href="ending.html">终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源</a></li><li><a href="resources.html">全球资源</a></li><li><a href="about.html">关于</a></li></ul><div class="nav-actions"><a class="nav-btn nav-support-btn" href="support.html">支持资源</a><button type="button" class="nav-btn nav-settings-btn" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button><a class="nav-btn nav-btn--accent" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a><button type="button" class="nav-btn nav-menu-btn" data-open="menu" aria-label="打开目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>目录</button></div></nav></header>
+
+<main id="main" tabindex="-1">
+<div class="wrap wrap--narrow doc"><article class="doc"><p class="crumb"><a href="plan.html">项目方案</a><span class="sep">›</span><span>02</span></p><h1>证据地图</h1><p class="muted" style="font-size:.92rem;margin-bottom:1.6rem">原始文件：<a href="plan/02-证据地图.md">02-证据地图.md</a> · 写于 2026-12-06</p><nav class="toc" aria-label="本文目录"><h2>本文目录</h2><ol><li><a href="#0-这张地图回答什么不回答什么">0　这张地图回答什么，不回答什么</a></li><li><a href="#1-检索与核对方法">1　检索与核对方法</a></li><li><a href="#2-主题一人类的遗憾">2　主题一：人类的遗憾</a></li><li><a href="#3-主题二死亡的表现">3　主题二：死亡的表现</a></li><li><a href="#4-主题三死亡的终结">4　主题三：死亡的终结</a></li><li><a href="#5-横向素材">5　横向素材</a></li><li><a href="#6-缺口汇总与补齐顺序">6　缺口汇总与补齐顺序</a></li><li><a href="#7-从证据到文案的八条规则">7　从证据到文案的八条规则</a></li><li><a href="#设计决策记录">设计决策记录</a></li></ol></nav><blockquote>
+<p>核对日期：2026-12-06。配套文件：<a href="sources.html">02-证据表.md</a>（阅读用）、<a href="plan/02-证据表.csv">02-证据表.csv</a>（维护用），三者同源。 <strong>这份地图只说明“出处是否真实存在”，不说明“内容已获专业人员认可”。</strong> 全部条目的审阅状态都是“未审阅”。</p>
+</blockquote>
+<h2 id="0-这张地图回答什么不回答什么">0　这张地图回答什么，不回答什么</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>它回答</th>
+<th>它不回答</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>三个主题各有哪些可打开、可核对的素材</td>
+<td>文献是否已被完整阅读（多数只读了摘要，见核对层级）</td>
+</tr>
+<tr class="even">
+<td>每条素材适用于谁、不能用来证明什么</td>
+<td>中文数据库里有没有更合适的资料（本次未能检索）</td>
+</tr>
+<tr class="odd">
+<td>哪些内容目前找不到依据</td>
+<td>任何医学、法律、宗教内容是否正确（需专业审阅）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-检索与核对方法">1　检索与核对方法</h2>
+<p><strong>做了什么</strong></p>
+<ul>
+<li>论文：通过 Crossref 与 PubMed 的公开接口核对作者、题名、期刊、卷期页码、年份，并读取关键论文的摘要全文。</li>
+<li>法规与官方文件：逐条打开刊载原文的页面，逐字抄录条文。</li>
+<li>经典：核对原文所在篇章与字句。</li>
+<li>书籍：通过 Open Library 与日本国会图书馆核对书目。</li>
+</ul>
+<p><strong>没做什么，以及为什么</strong></p>
+<ul>
+<li>没有检索中文数据库（知网、万方等），也没有做系统综述式的穷尽检索。这是一份起步清单，不是系统评价。</li>
+<li>多数论文只读了摘要，没有读全文。</li>
+<li>中国哲学书电子化计划（ctext）的服务条款禁止自动抓取，所以改用开放授权的维基文库核对原典。</li>
+<li>国家卫生健康委网站拦截了部分自动访问，《安宁疗护实践指南（2025年版）》只读到了通知页，没有拿到附件正文。</li>
+</ul>
+<p><strong>一条经验，写进流程</strong> 核对过程中，“看起来是对的”信息出过多次错，而且全部只有打开原页才发现：</p>
+<ul>
+<li>凭记忆给出的信息：NICE 的临终指南编号记成了 NG151（实为 NG31，NG151 是结直肠癌指南）；民法典第1006条被当成生前预嘱条款（实为器官与遗体捐献条款）；两篇临终征象研究的期刊和年份记混；一个台湾法规代码指向了别的法。</li>
+<li>搜索工具给出的摘要：一个“AHA 声明”的 DOI 实际指向另一篇论文的更正；香港条例的通过日期两次给出的不一样。</li>
+</ul>
+<p>因此本项目规定：<strong>记忆和搜索摘要都不能作为依据。任何条目必须打开原始页面或数据库题录，才算是“已核对”。</strong></p>
+<p><strong>核对层级</strong>（证据表中的字段）</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>层级</th>
+<th>含义</th>
+<th>可否进入页面</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td>已打开原始页面，或已读数据库中的摘要全文</td>
+<td>可以，但仍需专业审阅</td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td>已核实题录，摘要未读</td>
+<td>须读全文并经审阅人确认后才可以</td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td>仅见搜索摘要，未能打开原页</td>
+<td><strong>不可以</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-主题一人类的遗憾">2　主题一：人类的遗憾</h2>
+<h3 id="21-可靠素材">2.1　可靠素材</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>组别</th>
+<th>证据ID</th>
+<th>它能告诉我们什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一般人群的心理学研究</td>
+<td>R-01、R-02、R-03、R-04</td>
+<td>人们的遗憾有什么共同倾向；人们怎样看待“遗憾”这种情绪</td>
+</tr>
+<tr class="even">
+<td>临终者与丧亲者的研究</td>
+<td>R-05、R-06</td>
+<td>遗憾在临终阶段起什么作用；同一个人群里相反的遗憾会并存</td>
+</tr>
+<tr class="odd">
+<td>从业者归纳的叙述</td>
+<td>R-07、R-08</td>
+<td>一位护士、一位医生各自总结的“临终者常提到的事”</td>
+</tr>
+<tr class="even">
+<td>纪实影像</td>
+<td>R-09</td>
+<td>临终关怀病区里的人和事（素材线索，未核实）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-边界这些素材不能用来证明什么">2.2　边界：这些素材不能用来证明什么</h3>
+<ol type="1">
+<li><strong>没有任何一项研究支持“人类临终遗憾排行榜”。</strong> 广为流传的“五大遗憾”是一位护士的从业归纳（R-07），报道和书中都没有给出患者人数或记录方法。它可以作为一个有影响的说法来介绍，不能作为结论来引用。</li>
+<li><strong>一般人群的研究都是美国样本</strong>（R-01 至 R-04）。它们描述的是群体倾向，不能直接当作中文人群的结论，更不能用来评价某个人的遗憾“正常不正常”。</li>
+<li><strong>“长期更后悔没做的事”不是定论。</strong> 原始结论（R-02）在 2022 年的复制研究中得到部分支持，但效应更弱，有一项研究未能重复（R-03）。</li>
+<li><strong>相反的遗憾同时存在。</strong> 日本的调查里，33% 的丧亲家属后悔没有充分谈死亡，5.9% 却后悔谈了（R-06）。所以网站不能说“应该谈”或“不该谈”。</li>
+<li><strong>R-04 容易被误读。</strong> 它测量的是人们“认为遗憾有益”，不能推出“你应该为某事遗憾”，也不能推出“你应该放下”。</li>
+</ol>
+<h3 id="23-缺口">2.3　缺口</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>缺什么</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G-01</td>
+<td>中文语境下临终者、丧亲者的第一人称叙述，公开且可授权的原始资料，未检索到成规模的</td>
+<td>主题一的核心素材必须由项目自己访谈获得</td>
+</tr>
+<tr class="even">
+<td>G-02</td>
+<td>中国大陆人群（一般人群或临终人群）的遗憾研究，未检索</td>
+<td>无法判断美国研究的结论在中文语境中的适用程度</td>
+</tr>
+<tr class="odd">
+<td>G-03</td>
+<td>R-07、R-08 两本书的正文未读；R-08 中文版出版信息未核实</td>
+<td>只能介绍“有这个说法”，不能转述细节</td>
+</tr>
+<tr class="even">
+<td>G-04</td>
+<td>R-09 纪录片的集数与内容未核实，未接触版权与出镜者授权</td>
+<td>首版不使用影像</td>
+</tr>
+<tr class="odd">
+<td>G-05</td>
+<td>“生命回顾”“尊严疗法”等遗憾相关干预在中文人群中的研究，未检索</td>
+<td>暂缓“回应遗憾的方法”类内容</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="24-结论哪些来自已有资料哪些是待验证假设">2.4　结论：哪些来自已有资料，哪些是待验证假设</h3>
+<ul>
+<li><strong>来自已有资料：</strong> 遗憾因人、因文化而异；相反的遗憾会并存；广为流传的遗憾清单不是研究结论。</li>
+<li><strong>待验证假设：</strong> 中文读者最关心的遗憾是什么；他们希望以什么方式看到别人的遗憾故事；读完并置的故事后能否不再把个案当规律。这些要靠访谈和用户测试回答（见 06）。</li>
+</ul>
+<h2 id="3-主题二死亡的表现">3　主题二：死亡的表现</h2>
+<h3 id="31-可靠素材">3.1　可靠素材</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>组别</th>
+<th>证据ID</th>
+<th>它能告诉我们什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>临终征象的前瞻研究</td>
+<td>D-01、D-02</td>
+<td>哪些变化出现得早、哪些晚；它们对“即将死亡”的提示力有多强、出现在多少人身上</td>
+</tr>
+<tr class="even">
+<td>生存期预测研究</td>
+<td>D-03</td>
+<td>专业人员的预测误差有多大</td>
+</tr>
+<tr class="odd">
+<td>国家临床指南</td>
+<td>D-04、D-05（英国 NICE）、D-19（中国 2025 年版，附件未取得）</td>
+<td>指南列出哪些变化；要求承认不确定性</td>
+</tr>
+<tr class="even">
+<td>痰鸣</td>
+<td>D-06、D-07</td>
+<td>对身边人的困扰是明确的，对患者本人的影响不明确</td>
+</tr>
+<tr class="odd">
+<td>死亡判定</td>
+<td>D-10 至 D-14</td>
+<td>中国的标准与解读、国际共识、历史来源</td>
+</tr>
+<tr class="even">
+<td>身边人的反应</td>
+<td>D-08、D-09</td>
+<td>哀伤模式不止一种；阶段论受到的批评</td>
+</tr>
+<tr class="odd">
+<td>效果与需求的边界</td>
+<td>D-18、D-20 至 D-23</td>
+<td>现有死亡教育研究的对象是谁；中国社区人群的需求线索</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-边界">3.2　边界</h3>
+<ol type="1">
+<li><strong>研究对象是住院的晚期癌症患者</strong>（D-01、D-02、D-03）。不能直接外推到其他疾病、居家情境或非癌症患者。</li>
+<li><strong>“特异性高”不等于“出现即临终”。</strong> 而且 8 个体征在最后 3 天也只出现在 5%–78% 的患者身上（D-02）。没有出现，同样不能说明什么。</li>
+<li><strong>NICE 指南写给专业人员</strong>，并且是英国的情境。它的两条表述对公众特别有用：体征改善可能意味着正在恢复（1.1.3）；不确定时应请更有经验的同事判断（1.1.7）。</li>
+<li><strong>不能替患者下结论。</strong> 痰鸣让身边人难受是清楚的，患者是否因此痛苦目前不清楚（D-06）。网站只能说“这一点值得问照护团队”。</li>
+<li><strong>中国的脑死亡判定标准正文没有取得</strong>（D-10 仅核实到解读文章的题录）。是否有更新版本、立法现状如何，都需要神经科、重症医师和法律审阅人确认。</li>
+<li><strong>哀伤研究来自特定文化情境。</strong> D-08 的结论是“反应模式不止一种”，不是“大多数人不需要悲伤”。</li>
+<li><strong>现有死亡教育效果研究的对象是患者和学生</strong>（D-20、D-21），干预由人员实施。它们不能证明一个面向公众的自助网站有效果。</li>
+</ol>
+<h3 id="33-缺口">3.3　缺口</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>缺什么</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G-06</td>
+<td>《安宁疗护实践指南（2025年版）》附件正文</td>
+<td>所有临终照护类内容都要对照它；<strong>首版最高优先级</strong></td>
+</tr>
+<tr class="even">
+<td>G-07</td>
+<td>NICE NG31 关于沟通、补液、药物的推荐原文</td>
+<td>“身边人可以做什么”一章的依据</td>
+</tr>
+<tr class="odd">
+<td>G-08</td>
+<td>面向公众的临终征象科普页，未定位到可核实的页面</td>
+<td>无法借鉴同类写法</td>
+</tr>
+<tr class="even">
+<td>G-09</td>
+<td>中国脑死亡判定标准的正文、现行版本、立法现状</td>
+<td>“死亡如何判定”一章不能缺少</td>
+</tr>
+<tr class="odd">
+<td>G-10</td>
+<td>非癌症疾病（心衰、慢阻肺、痴呆、卒中等）的临终轨迹资料，未检索</td>
+<td>多数人并非死于癌症，这是重要缺口</td>
+</tr>
+<tr class="even">
+<td>G-11</td>
+<td>居家临终情境的资料，未检索</td>
+<td>多数读者关心的正是居家情境</td>
+</tr>
+<tr class="odd">
+<td>G-12</td>
+<td>临终者此时能感知到什么（听觉、触觉）的证据，未检索到</td>
+<td>“对失去反应的家人还要不要说话”目前无依据</td>
+</tr>
+<tr class="even">
+<td>G-13</td>
+<td>“回光返照”等中文民间说法与“终端清醒”研究（D-17）的对应关系</td>
+<td>需要医学与民俗学双方审阅后才能写</td>
+</tr>
+<tr class="odd">
+<td>G-14</td>
+<td>儿童临终相关资料</td>
+<td>不在首版范围内</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="331-一条需要特别提醒的时效问题">3.3.1　一条需要特别提醒的时效问题</h3>
+<p>国家卫生健康委 2025 年 8 月印发的《安宁疗护实践指南（2025年版）》写明：2017 年的《安宁疗护实践指南（试行）》<strong>同步废止</strong>（D-19）。网络上的大量中文科普仍在引用 2017 年试行版。本项目的所有医学内容必须以 2025 年版为准，并且把“文件是否已被取代”列为固定检查项。</p>
+<h2 id="4-主题三死亡的终结">4　主题三：死亡的终结</h2>
+<h3 id="41-可靠素材">4.1　可靠素材</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>组别</th>
+<th>证据ID</th>
+<th>它能告诉我们什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>法律与事务</td>
+<td>E-01、E-02、E-03、E-11（待核实）</td>
+<td>中国大陆、深圳、台湾地区、香港各自的制度</td>
+</tr>
+<tr class="even">
+<td>哲学经典</td>
+<td>E-04、E-05</td>
+<td>儒家、道家传统中各有怎样的回答</td>
+</tr>
+<tr class="odd">
+<td>科学专题：寿命</td>
+<td>E-06、E-07、E-08、E-09</td>
+<td>衰老研究的框架；寿命上限是一个正在争论的问题</td>
+</tr>
+<tr class="even">
+<td>数字遗留</td>
+<td>E-10</td>
+<td>用 AI 模拟逝者带来的伦理问题</td>
+</tr>
+<tr class="odd">
+<td>尚无答案的问题</td>
+<td>D-15、D-16、D-17</td>
+<td>心肺复苏期间的意识、终端清醒：有人报告，机制不明</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-边界">4.2　边界</h3>
+<ol type="1">
+<li><strong>法律必须按地区标注。</strong> 深圳的生前预嘱条款（E-02）只适用于深圳；台湾地区（E-03）、香港（E-11）各不相同。</li>
+<li><strong>一句经典只代表传统中的一种回答。</strong> 历代注释分歧很大，需要各传统的研究者审阅。网站呈现它们，不评价它们。</li>
+<li><strong>寿命上限存在真实分歧。</strong> 2016 年的结论（E-07）第二年就受到三篇评论的质疑（E-08）；2024 年的研究（E-09）也只代表该团队的判断。写法只能是并置。</li>
+<li><strong>科学专题与“身后”分开写。</strong> “人类能否消灭死亡”讨论的是寿命和衰老，属于可检验的科学问题；它不能回答也没有回答“死后是否有某种存在”。</li>
+<li><strong>“死后是否有意识”没有可证实的答案。</strong> 心肺复苏幸存者的自报体验（D-15）样本极小、无法验证，不能用来支持任何一方。</li>
+</ol>
+<h3 id="43-可证实存在争议目前无法回答三栏的划分依据">4.3　可证实、存在争议、目前无法回答：三栏的划分依据</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>类别</th>
+<th>例子</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>可证实</td>
+<td>心跳呼吸停止后若不干预，器官功能会不可逆地停止；脑死亡有医学判定标准</td>
+<td>待补：生理学来源（G-16）、标准正文（G-09）</td>
+</tr>
+<tr class="even">
+<td>存在争议</td>
+<td>人类最大寿命是否有上限；脑死亡是否应立法</td>
+<td>E-07、E-08、E-09；D-12</td>
+</tr>
+<tr class="odd">
+<td>目前无法回答</td>
+<td>死亡之后意识是否以某种形式延续；临终者此刻的主观体验</td>
+<td>无任何来源可支持结论</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="44-缺口">4.4　缺口</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>缺什么</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G-15</td>
+<td>佛教、道教、基督宗教、伊斯兰教等传统关于身后的原典、译本，以及传统内部的多样性</td>
+<td>“宗教与哲学”一章的核心依据，全部缺失</td>
+</tr>
+<tr class="even">
+<td>G-16</td>
+<td>循环停止后身体变化的生理学权威来源</td>
+<td>“生命功能如何停止”一章的依据</td>
+</tr>
+<tr class="odd">
+<td>G-17</td>
+<td>器官与遗体捐献的登记渠道与流程；数字遗产的法律处理；遗嘱与殡葬实务</td>
+<td>“法律与事务”一章的实用信息</td>
+</tr>
+<tr class="even">
+<td>G-18</td>
+<td>香港条例的通过日期与生效日期（两次搜索摘要说法不一）</td>
+<td>E-11 不能上线</td>
+</tr>
+<tr class="odd">
+<td>G-19</td>
+<td>人体低温保存等商业服务的主张与证据状态</td>
+<td>科学专题需要说明，本次未检索</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-横向素材">5　横向素材</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>证据ID</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>X-01</td>
+<td>“我需要帮助”入口的热线依据；上线前及此后每季度复核</td>
+</tr>
+<tr class="even">
+<td>X-02</td>
+<td>无障碍要求的法律背景</td>
+</tr>
+<tr class="odd">
+<td>X-03、X-04</td>
+<td>“不引导任何结论”的同行先例：死亡咖啡馆的公开原则与相关研究</td>
+</tr>
+<tr class="even">
+<td>X-05、X-06</td>
+<td>日后做效果研究时的量表线索（中文版验证情况待核实）</td>
+</tr>
+<tr class="odd">
+<td>X-07、X-08</td>
+<td>背景数据与需求线索（X-07 待核实）</td>
+</tr>
+</tbody>
+</table></div>
+<p>横向缺口：</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>缺什么</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G-20</td>
+<td>无障碍国家标准（检索摘要称 GB/T 37668-2019，未取得官方页面）</td>
+<td>无障碍验收的标准依据</td>
+</tr>
+<tr class="even">
+<td>G-21</td>
+<td>ICD-11“延长哀伤障碍”条目原文（接口需要授权，未取得）</td>
+<td>“什么时候需要专业帮助”的表述依据</td>
+</tr>
+<tr class="odd">
+<td>G-22</td>
+<td>中文版死亡焦虑量表的验证文献与使用授权</td>
+<td>仅影响日后的效果研究</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-缺口汇总与补齐顺序">6　缺口汇总与补齐顺序</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>优先级</th>
+<th>含义</th>
+<th>缺口</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0</td>
+<td>不补齐，对应章节不能动笔</td>
+<td>G-06、G-09（确认现行版本）、G-01（启动访谈）、G-12、G-15、G-16</td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>上线前必须补齐</td>
+<td>G-02、G-03、G-07、G-10、G-11、G-17、G-18、G-20（无障碍国标）、G-21（ICD-11 延长哀伤障碍条目）、X-07</td>
+</tr>
+<tr class="odd">
+<td>P2</td>
+<td>可以上线后补</td>
+<td>G-04、G-05、G-08、G-13、G-14、G-19、G-22</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-从证据到文案的八条规则">7　从证据到文案的八条规则</h2>
+<ol type="1">
+<li>每个事实段落至少对应一个证据ID。没有ID，不上线。</li>
+<li>写结论时，必须同时写清“研究对象是谁”。适用情境要出现在正文或展开层里，不能只藏在来源页。</li>
+<li>数字必须带出处和年份。研究人群与读者不同时，必须明说。</li>
+<li>个人经历不能用来支撑普遍结论。标题里不得把个案写成“人们都……”。</li>
+<li>信念与事实分区呈现。信念区里不得出现“研究表明”“事实证明”。</li>
+<li>T3 条目不得进入页面。T2 条目须读完摘要并经审阅人确认。</li>
+<li>已被取代的文件（如 2017 年试行指南）不得作为现行依据。每半年复查一次。</li>
+<li>找不到依据的主张：删除，或者改写成“这一点目前没有可靠的资料能回答”。</li>
+</ol>
+<h2 id="设计决策记录">设计决策记录</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>解决什么问题</th>
+<th>依据</th>
+<th>取舍</th>
+<th>怎样验证</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ED-1</td>
+<td>证据表以“主张”为行，而不是以“文献”为行</td>
+<td>整篇引用一篇论文，容易导致过度概括</td>
+<td>行数多（本表 51 行），维护成本高</td>
+<td>抽查：页面上每处事实陈述都能回到一个证据ID</td>
+</tr>
+<tr class="even">
+<td>ED-2</td>
+<td>增加“核对层级”字段</td>
+<td>核对中发现搜索摘要三次提供错误信息</td>
+<td>把不确定性公开写在表里</td>
+<td>上线前，进入页面的条目全部为 T1 且审阅通过</td>
+</tr>
+<tr class="odd">
+<td>ED-3</td>
+<td>四类内容中，把“医学事实”扩展为“事实·研究”</td>
+<td>法律和心理学研究在原有四类里无处安放</td>
+<td>与最初的四个名称不完全一致</td>
+<td>标签迁移测试（见 06）；<strong>需你确认</strong></td>
+</tr>
+<tr class="even">
+<td>ED-4</td>
+<td>未核实条目留在表里并标 T3，而不是删除</td>
+<td>删除会掩盖缺口</td>
+<td>表里会出现“不好看”的条目</td>
+<td>发布检查清单：T3 条目数为 0</td>
+</tr>
+<tr class="odd">
+<td>ED-5</td>
+<td>所有“审阅状态”初始为“未审阅”</td>
+<td>本表由非专业人员整理</td>
+<td>无</td>
+<td>专业审阅签字率 100% 后才能上线</td>
+</tr>
+</tbody>
+</table></div>
+</article></div>
+</main>
+<footer class="footer"><div class="wrap wrap--narrow">
+<ul class="footer-links"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul>
+<p>关于死亡的三件事 · 人类的遗憾、死亡的表现、死亡的终结。内容尚未经专业审阅；不提供医疗建议，也不能用来判断任何人的状况。</p>
+<p>没有账号，没有追踪脚本。阅读位置和笔记只保存在你自己的设备上。<a href="about.html#privacy">隐私说明</a></p>
+<p>核对日期：来源 2026-12-06；全球资源、GitHub 项目与影像 2026-12-13。</p>
+</div></footer>
+<div class="bar">
+<a class="bar-item" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a>
+<a class="bar-item" href="support.html">支持资源</a>
+<button type="button" class="bar-item" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button>
+</div>
+<dialog id="settings" class="sheet" aria-labelledby="settings-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="settings-title">设置</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭设置"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="field"><span class="fl" id="fl-theme">外观</span><div class="seg" role="group" aria-labelledby="fl-theme"><label><input type="radio" name="d3-theme" value="system" data-set="theme"><span>跟随系统</span></label><label><input type="radio" name="d3-theme" value="light" data-set="theme"><span>浅色</span></label><label><input type="radio" name="d3-theme" value="dark" data-set="theme"><span>深色</span></label></div></div><div class="field"><span class="fl" id="fl-motion">动效</span><div class="seg" role="group" aria-labelledby="fl-motion"><label><input type="radio" name="d3-motion" value="system" data-set="motion"><span>跟随系统</span></label><label><input type="radio" name="d3-motion" value="reduce" data-set="motion"><span>减少动态</span></label></div></div><div class="field"><span class="fl" id="fl-font">字号</span><div class="seg" role="group" aria-labelledby="fl-font"><label><input type="radio" name="d3-font" value="system" data-set="font"><span>标准</span></label><label><input type="radio" name="d3-font" value="large" data-set="font"><span>大</span></label><label><input type="radio" name="d3-font" value="larger" data-set="font"><span>特大</span></label></div></div><div class="field"><label class="switch"><input type="checkbox" data-set="plain"><span class="sw" aria-hidden="true"></span><b>纯文字模式</b></label><p class="small" style="margin:.5rem 0 0">去掉材质、阴影和颜色，只留文字、形状和边框。信息内容完全相同。</p></div><div class="field"><span class="fl">保存在这台设备上的内容</span><p class="small" style="margin:0 0 .7rem">阅读位置、写给自己的笔记、看过的来源和这些设置，只保存在这台设备的这个浏览器里，不会上传。</p><button type="button" class="btn btn--plain btn--danger" data-clear>清除本机数据</button></div></div></dialog><dialog id="source" class="sheet" aria-labelledby="source-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="source-title">来源</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>在阅读页点句子后面的“来源”按钮，这里会显示这条说法的出处、适用范围和核对情况。</p><p><a href="sources.html">全部依据都列在来源中心</a>。</p></div></dialog><dialog id="menu" class="sheet" aria-labelledby="menu-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="menu-title">目录</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="menu-list"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul></div></dialog>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

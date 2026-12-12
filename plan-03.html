@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>信息架构与用户路径 — 项目方案 — 关于死亡的三件事</title>
+<meta name="description" content="项目方案文档：信息架构与用户路径。内容尚未经专业审阅；不提供医疗建议，也不能用来判断任何人的状况。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('d3.settings')||'{}'),d=document.documentElement;if(s.theme)d.setAttribute('data-theme',s.theme);if(s.motion==='reduce')d.setAttribute('data-motion','reduce');if(s.plain)d.setAttribute('data-plain','1');if(s.font)d.setAttribute('data-font',s.font);}catch(e){}})();</script>
+</head>
+<body class="page-article" data-title="关于死亡的三件事">
+<a class="skip" href="#main">跳到主内容</a>
+<div class="draft"><p><strong>原型，内容尚未经专业审阅。</strong>内容经过出处核对，但还没有经过医学、法律和宗教方面的专业审阅。它不提供医疗建议，也不能用来判断任何人的状况。 <a href="about.html#review">了解详情</a></p></div>
+<header class="nav"><nav class="nav-inner" aria-label="主导航"><a class="nav-brand" href="index.html">关于死亡的三件事</a><ul class="nav-links"><li><a href="regret.html">遗憾</a></li><li><a href="dying.html">表现</a></li><li><a href="ending.html">终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源</a></li><li><a href="resources.html">全球资源</a></li><li><a href="about.html">关于</a></li></ul><div class="nav-actions"><a class="nav-btn nav-support-btn" href="support.html">支持资源</a><button type="button" class="nav-btn nav-settings-btn" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button><a class="nav-btn nav-btn--accent" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a><button type="button" class="nav-btn nav-menu-btn" data-open="menu" aria-label="打开目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>目录</button></div></nav></header>
+
+<main id="main" tabindex="-1">
+<div class="wrap wrap--narrow doc"><article class="doc"><p class="crumb"><a href="plan.html">项目方案</a><span class="sep">›</span><span>03</span></p><h1>信息架构与用户路径</h1><p class="muted" style="font-size:.92rem;margin-bottom:1.6rem">原始文件：<a href="plan/03-信息架构与用户路径.md">03-信息架构与用户路径.md</a> · 写于 2026-12-06</p><nav class="toc" aria-label="本文目录"><h2>本文目录</h2><ol><li><a href="#1-关系总览">1　关系总览</a></li><li><a href="#2-入口">2　入口</a></li><li><a href="#3-站点地图">3　站点地图</a></li><li><a href="#4-每一节的说明">4　每一节的说明</a></li><li><a href="#5-主要用户路径">5　主要用户路径</a></li><li><a href="#6-全局组件">6　全局组件</a></li><li><a href="#7-视觉声音动效">7　视觉、声音、动效</a></li><li><a href="#8-私人反思与数据">8　私人反思与数据</a></li><li><a href="#9-其他功能的取舍">9　其他功能的取舍</a></li><li><a href="#设计决策记录">设计决策记录</a></li></ol></nav><h2 id="1-关系总览">1　关系总览</h2>
+<pre><code>                        ┌──────────────────┐
+                        │  入口（首页）      │
+                        │  · 按问题进入      │
+                        │  · 按主题进入      │
+                        │  · 我需要帮助      │
+                        └───┬────┬────┬────┘
+              ┌─────────────┘    │    └─────────────┐
+              ▼                  ▼                  ▼
+      主题一 人类的遗憾    主题二 死亡的表现    主题三 死亡的终结 ──► 科学专题
+         4 节                5 节                 5 节          （独立入口）
+              └─────────────┬────┴─────────────┘
+                            │  每一节末尾都有通往其他主题的“相关问题”
+              ┌─────────────┴──────────────┐
+              ▼                            ▼
+       ┌────────────┐   导出已看来源   ┌────────────┐
+       │ 结束体验     │◄───────────────►│ 来源中心    │
+       └────────────┘                  └────────────┘
+
+  全站常驻：暂停 · 支持资源 · 设置（减少动态／纯文字／字号）· 反思本（只在本机）</code></pre>
+<p>四个部分之间的关系：</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>关系</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>入口 → 主题</td>
+<td>两条路。按问题：问题卡直达某一节的“一句话回答”。按主题：主题首页列出各节，每节标明“带着什么问题来”。</td>
+</tr>
+<tr class="even">
+<td>主题 ↔︎ 主题</td>
+<td>没有先后顺序，没有“完成”的概念。每节末尾有通往其他主题的相关问题。</td>
+</tr>
+<tr class="odd">
+<td>内容 → 来源</td>
+<td>两层。行内的“来源”按钮就地打开来源卡；来源中心汇总全站所有证据条目，可按主题浏览。</td>
+</tr>
+<tr class="even">
+<td>任何页面 → 结束体验</td>
+<td>常驻的“暂停”按钮通向结束页，再从那里离开。</td>
+</tr>
+<tr class="odd">
+<td>来源中心 → 结束体验</td>
+<td>结束页可以导出“我看过的来源”。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-入口">2　入口</h2>
+<p>首页从上到下：</p>
+<ol type="1">
+<li><strong>一句话说明</strong>这是什么，包括“不提供医疗建议，不能用来判断任何人的状况”。</li>
+<li><strong>问题卡</strong>。读者点一个问题，直接落到对应章节的回答处。</li>
+<li><strong>三个主题的直接入口</strong>，给不想从问题进入的读者。</li>
+<li><strong>首次访问说明条</strong>：四类标签各是什么意思、可以随时停下、笔记与隐私怎么处理。可跳过，之后在“关于本站”里能重看。</li>
+<li><strong>页脚</strong>：设置、支持资源、关于本站、审阅记录。</li>
+</ol>
+<p>问题卡的候选问题如下。<strong>这是一份待验证的假设清单</strong>，要经过访谈调整（见 06）。</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>候选问题</th>
+<th>落到</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>人临终前最遗憾什么？</td>
+<td>一③</td>
+</tr>
+<tr class="even">
+<td>网上说的“临终五大遗憾”是真的吗？</td>
+<td>一③</td>
+</tr>
+<tr class="odd">
+<td>家人临终时，身体会有什么变化？</td>
+<td>二①</td>
+</tr>
+<tr class="even">
+<td>我能判断家人还剩多少时间吗？</td>
+<td>二①</td>
+</tr>
+<tr class="odd">
+<td>死亡在医学上是怎么判定的？脑死亡就是植物人吗？</td>
+<td>二②</td>
+</tr>
+<tr class="even">
+<td>亲人正在离开，我这样的反应正常吗？</td>
+<td>二③</td>
+</tr>
+<tr class="odd">
+<td>我该怎么跟临终的家人说话？要不要谈死亡？</td>
+<td>二④</td>
+</tr>
+<tr class="even">
+<td>我正在照护家人，现在该做什么？</td>
+<td>二⑤</td>
+</tr>
+<tr class="odd">
+<td>人是怎么“死”的？是一个瞬间还是一个过程？</td>
+<td>三①</td>
+</tr>
+<tr class="even">
+<td>死了之后还有没有“什么”？</td>
+<td>三④ 与 三⑤</td>
+</tr>
+<tr class="odd">
+<td>生前预嘱是什么？在我住的地方有效吗？</td>
+<td>三②</td>
+</tr>
+<tr class="even">
+<td>科技能让人不死吗？</td>
+<td>科学专题</td>
+</tr>
+<tr class="odd">
+<td>我现在很难受，想找人聊聊。</td>
+<td>支持资源</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-站点地图">3　站点地图</h2>
+<pre><code>入口
+├─ 主题一 人类的遗憾
+│   ├─ 一① 一个遗憾里有什么
+│   ├─ 一② 不同的遗憾，不同的说法
+│   ├─ 一③ “五大遗憾”是怎么流传的
+│   └─ 一④ 如果我想回应一个遗憾
+├─ 主题二 死亡的表现
+│   ├─ 二① 临终前，身体可能发生哪些变化        （完整样板见 04）
+│   ├─ 二② 死亡如何判定
+│   ├─ 二③ 身边人的感受与反应
+│   ├─ 二④ 照护与沟通可以做什么
+│   └─ 二⑤ 我正在照护家人（快速入口页）
+├─ 主题三 死亡的终结
+│   ├─ 三① 生命功能如何停止
+│   ├─ 三② 法律与事务：身后留下什么
+│   ├─ 三③ 关系与社会影响
+│   ├─ 三④ 宗教与哲学怎么看
+│   └─ 三⑤ 我们知道什么，不知道什么
+├─ 科学专题 人类能否消灭死亡（独立入口、独立标识）
+├─ 结束体验
+├─ 来源中心
+├─ 支持资源
+└─ 关于本站（标签说明 · 隐私 · 审阅记录）</code></pre>
+<h2 id="4-每一节的说明">4　每一节的说明</h2>
+<h3 id="40-所有节共用的控制方式">4.0　所有节共用的控制方式</h3>
+<p>下面的表只写各节特有的地方。以下六项全站一致：</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>控制</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1 展开</td>
+<td>每节先给一句话回答；细节折叠在卡片里，第一行始终可见；“来源”按钮就地打开来源卡</td>
+</tr>
+<tr class="even">
+<td>G2 跳过</td>
+<td>每节顶部有“跳过本节，直接看小结”；每节末尾有“看下一节 / 换个问题 / 离开这里”</td>
+</tr>
+<tr class="odd">
+<td>G3 暂停</td>
+<td>常驻按钮。进入结束页。阅读位置只记在本机</td>
+</tr>
+<tr class="even">
+<td>G4 离开</td>
+<td>结束页可导出已看来源、查看支持资源，然后离开。没有任何追踪脚本</td>
+</tr>
+<tr class="odd">
+<td>G5 纯文字、减少动态</td>
+<td>在设置和页脚常驻。即时生效，并记住选择</td>
+</tr>
+<tr class="even">
+<td>G6 回来</td>
+<td>再次访问时，出现一个不显眼的“接着上次看”，可以忽略，也可以清除</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="41-主题一人类的遗憾">4.1　主题一：人类的遗憾</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>节</th>
+<th>带着什么问题进入</th>
+<th>需要获得的理解</th>
+<th>帮助形成理解的内容与交互</th>
+<th>要防的误解，怎样检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一① 一个遗憾里有什么</td>
+<td>一个遗憾是怎么形成的？现在还能做什么吗？</td>
+<td>一个遗憾可以分开看四部分：当时发生了什么、当时有哪些选择和限制、当事人现在怎么理解、哪些还能回应而哪些无法改变。限制是真实存在的，不是用来开脱或指责的。</td>
+<td>一个完整故事的“四格拆解”，每格可以单独展开。如果当事人自己对同一件事有过两种说法，提供“换个角度”按钮把两种说法并排。</td>
+<td>误解：“当时明明可以选别的。”任务：请读者列出当事人当时面临的一个限制。</td>
+</tr>
+<tr class="even">
+<td>一② 不同的遗憾，不同的说法</td>
+<td>别人的遗憾跟我像吗？</td>
+<td>遗憾因人、因文化、因处境而异；相反的遗憾会并存（R-06）；没有哪一种遗憾更“应该”。</td>
+<td>并排的 6–8 段短叙述，每段标明是本人讲述、他人转述还是编辑重构。可以按类型筛选。不提供“最常见”的排序。</td>
+<td>误解：把个案当成普遍规律。检查题：“这些故事能说明大多数人最遗憾什么吗？”</td>
+</tr>
+<tr class="odd">
+<td>一③ “五大遗憾”是怎么流传的</td>
+<td>网上说人临终会后悔五件事，是真的吗？</td>
+<td>分清三种材料：从业者的归纳（R-07、R-08，个人经历）、心理学研究（R-01 至 R-04，事实·研究）、流传的说法。</td>
+<td>同一屏对照三种材料，各带类型标签。“这条说法的依据是什么？”点击后揭示。可选的迁移小练习，不打分。</td>
+<td>误解：“研究证明人临终都会后悔这五件事。”</td>
+</tr>
+<tr class="even">
+<td>一④ 如果我想回应一个遗憾</td>
+<td>我有一件放不下的事，怎么办？</td>
+<td>回应与否是自己的选择。有些遗憾可以有所行动，有些只能改变理解，有些两者都难。网站不提供方法，只提供问题和求助线索。</td>
+<td>2–3 个供思考的问题，不提交。可选的本机笔记。“什么时候需要专业帮助”的链接。</td>
+<td>误解：“网站认为我应该原谅或放下。”立场感知题。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-主题二死亡的表现">4.2　主题二：死亡的表现</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>节</th>
+<th>带着什么问题进入</th>
+<th>需要获得的理解</th>
+<th>帮助形成理解的内容与交互</th>
+<th>要防的误解，怎样检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>二① 临终前，身体可能发生哪些变化</td>
+<td>家人临终时会是什么样？我该怎么判断？</td>
+<td>常见的变化有哪些；因人而异，没有时间表；征象不是判断工具；身边人可以做什么。详见 04。</td>
+<td>并列的变化卡片，每张说明“不代表什么”“可以做什么”，附来源。</td>
+<td>时间推算；把征象当诊断；人人一致；由征象推断痛苦。情境题见 04。</td>
+</tr>
+<tr class="even">
+<td>二② 死亡如何判定</td>
+<td>死亡在医学上是怎么确定的？脑死亡就是植物人吗？</td>
+<td>死亡判定有医学标准，各国有差异；脑死亡与昏迷、植物状态不是一回事（表述需审阅确认）；判定由受训的医师按流程进行；网站不能用来判断任何人。</td>
+<td>概念对照表，逐格带来源。中国标准与国际共识并列，标明地区。历史时间线，标明“历史背景”。</td>
+<td>误解：“脑死亡就是植物人。”“可以照着网站判断。”</td>
+</tr>
+<tr class="odd">
+<td>二③ 身边人的感受与反应</td>
+<td>亲人正在离开，或者刚离开，我这样的反应正常吗？</td>
+<td>哀伤和照护中的反应多种多样，没有标准流程（D-08）；“五阶段”是一种有影响的说法，不是规定（D-09）。</td>
+<td>多种第一人称反应的并置（照护者叙述，需访谈）。“五阶段”的来源和受到的批评。支持资源入口。</td>
+<td>误解：“我没哭，是不是不正常。”“网站希望我走出来。”</td>
+</tr>
+<tr class="even">
+<td>二④ 照护与沟通可以做什么</td>
+<td>我能做什么？要不要跟他谈死亡？</td>
+<td>照护与沟通能提供的是舒适、陪伴和减少不确定，不能改变结局。谈与不谈都可能留下遗憾（R-06）。</td>
+<td>“可以问照护团队的问题”清单。沟通准备步骤（依据待补：G-07）。</td>
+<td>误解：“必须谈死亡才算善终。”</td>
+</tr>
+<tr class="odd">
+<td>二⑤ 我正在照护家人</td>
+<td>我现在需要马上知道该做什么。</td>
+<td>先联系谁；网站能帮什么、不能帮什么。</td>
+<td>一个短页面，三个去向：联系照护团队、看二①、支持资源。</td>
+<td>误解：把网站当作急救指导。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="43-主题三死亡的终结与科学专题">4.3　主题三：死亡的终结与科学专题</h3>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>节</th>
+<th>带着什么问题进入</th>
+<th>需要获得的理解</th>
+<th>帮助形成理解的内容与交互</th>
+<th>要防的误解，怎样检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>三① 生命功能如何停止</td>
+<td>人是怎么“死”的？是一个瞬间还是一个过程？</td>
+<td>医学上对循环呼吸停止与脑功能停止的说明；过程的速度因情况而异（依据待补：G-16）。</td>
+<td>以文字为主的示意图，另有完整的纯文字版。</td>
+<td>误解：把过程说成固定的顺序。</td>
+</tr>
+<tr class="even">
+<td>三② 法律与事务：身后留下什么</td>
+<td>人走后要办哪些事？器官捐献、生前预嘱是怎么回事？</td>
+<td>各地制度不同；在自己所在的地区什么有效；该找哪些机构。</td>
+<td>按地区切换的卡片（大陆、深圳、台湾地区、香港）。每条带法规来源和核对日期。边界框写明“这不是法律意见”。</td>
+<td>误解：把一地的规定当成全国通用。</td>
+</tr>
+<tr class="odd">
+<td>三③ 关系与社会影响</td>
+<td>一个人走了，会留下什么？</td>
+<td>死亡对关系、家庭和社群的影响；数字遗产是新问题（E-10）。</td>
+<td>叙述并置，加数字遗留的说明。</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>三④ 宗教与哲学怎么看</td>
+<td>不同的传统怎么说死后？</td>
+<td>每个传统内部也有多种回答；这些是信念，不是医学事实；网站不评价。</td>
+<td>平行的折叠卡。每张：原典引文（版本与译者）、该传统内部的一种解读、内部的不同看法、审阅人署名。卡片不排序，可按名称筛选。</td>
+<td>误解：把信念当成医学事实；把一种解读当成整个传统。</td>
+</tr>
+<tr class="odd">
+<td>三⑤ 我们知道什么，不知道什么</td>
+<td>死了之后到底有没有“什么”？</td>
+<td>能把陈述归入三栏：可证实、存在争议、目前无法回答。</td>
+<td>三栏卡片。每张卡请读者先自己归类，再揭示参考归类，不打分。</td>
+<td>误解：“网站暗示了某个答案。”</td>
+</tr>
+<tr class="even">
+<td>科学专题</td>
+<td>科技能让人不死吗？</td>
+<td>衰老研究的框架；寿命上限存在争论；科学讨论的是寿命，不回答“死后”。</td>
+<td>观点并置（E-07、E-08、E-09），每条标明证据强度。</td>
+<td>误解：把单一研究当成定论；把科学结论用到“身后”问题上。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-主要用户路径">5　主要用户路径</h2>
+<p>每条路径都列出了中途离开时会怎样。</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>路径</th>
+<th>步骤</th>
+<th>中途离开时</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A 按问题进入（最短路径）</td>
+<td>首页 → 点问题卡 → 落到某节的“一句话回答” → （可选）展开卡片 → （可选）点“来源”看依据 → 去下一节、换个问题，或离开</td>
+<td>任何一步离开，都不丢东西。再回来时出现“接着上次看”</td>
+</tr>
+<tr class="even">
+<td>B 按主题浏览</td>
+<td>首页 → 主题首页 → 看各节的“带着什么问题来” → 进入某一节</td>
+<td>同上</td>
+</tr>
+<tr class="odd">
+<td>C 跨主题跳转</td>
+<td>读完二① → 点节末的相关问题“死亡在医学上怎么判定” → 到二②</td>
+<td>同上</td>
+</tr>
+<tr class="even">
+<td>D 中途停下，以后回来</td>
+<td>任何一屏 → 点“暂停” → 结束页：导出已看来源 / 看支持资源 / 离开 → （以后）首页出现“接着上次看”</td>
+<td>阅读位置只存在本机。清除浏览器数据后消失</td>
+</tr>
+<tr class="odd">
+<td>E 查一条说法的依据</td>
+<td>读到带“来源”按钮的句子 → 点开来源卡 → 看“关于谁”和“限制” → 点原文链接离开本站，或关掉继续读</td>
+<td>来源卡不改变阅读位置</td>
+</tr>
+<tr class="even">
+<td>F 用纯文字或减少动态模式</td>
+<td>首次进入时读系统设置 → 自动应用；或在页脚“设置”里手动开 → 全站生效</td>
+<td>选择记在本机</td>
+</tr>
+<tr class="odd">
+<td>G 写一条只给自己的笔记</td>
+<td>节末的问题 → 点“写给自己” → 首次先看到保存说明 → 输入 → 导出或删除</td>
+<td>笔记只在本机。同一设备上的其他人可能看到</td>
+</tr>
+<tr class="even">
+<td>H 需要帮助</td>
+<td>任何一屏 → 常驻的“支持资源” → 热线与转介信息</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-全局组件">6　全局组件</h2>
+<h3 id="61-内容类型标签">6.1　内容类型标签</h3>
+<p>四种类型，每种都用<strong>文字、形状、颜色</strong>三重编码。颜色只是辅助。</p>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>形状</th>
+<th>一句话说明（首次出现时显示）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>事实·研究</td>
+<td>方框</td>
+<td>有出处、可以核查的陈述，包括医学、法律和科学研究</td>
+</tr>
+<tr class="even">
+<td>个人经历</td>
+<td>圆形</td>
+<td>某一个人的经历和感受，不代表所有人</td>
+</tr>
+<tr class="odd">
+<td>文化信念</td>
+<td>三角</td>
+<td>某种宗教、哲学或习俗的看法，不是医学事实</td>
+</tr>
+<tr class="even">
+<td>艺术表达</td>
+<td>菱形</td>
+<td>文学、影像等创作，用来表达和引发思考</td>
+</tr>
+</tbody>
+</table></div>
+<p>“事实·研究”在来源卡里进一步标明来源类型：指南、法律、研究论文或统计。</p>
+<h3 id="62-来源按钮与来源卡">6.2　“来源”按钮与来源卡</h3>
+<p>按钮贴在每处事实陈述的末尾。点开后，来源卡固定按以下顺序显示：</p>
+<ol type="1">
+<li>这条依据是什么类型，出自哪里，哪一年的</li>
+<li>它是关于谁的（适用情境）</li>
+<li>限制与反例</li>
+<li>原文链接</li>
+<li>核对日期；上线后加上审阅人</li>
+</ol>
+<p>手机上来源卡是底部抽屉，桌面端是右侧栏。</p>
+<h3 id="63-适用边界框">6.3　适用边界框</h3>
+<p>每节首屏“一句话回答”的下方，固定三行：适用于谁；不适用于什么；如果你正在照护家人该做什么。</p>
+<h3 id="64-常驻控制条">6.4　常驻控制条</h3>
+<p>手机底部固定一条，桌面端在右上角。用文字标签，不只靠图标：暂停、支持资源、设置。</p>
+<h3 id="65-停留点">6.5　停留点</h3>
+<p>每节末尾：“读到这里可以停。”后面是三个同等显著的按钮：看下一节、换个问题、离开这里。</p>
+<h2 id="7-视觉声音动效">7　视觉、声音、动效</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>手段</th>
+<th>表达或教学目的</th>
+<th>首版怎么做</th>
+<th>明确不用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>视觉</td>
+<td>区分内容类型；标明适用边界；降低刺激</td>
+<td>标签系统、边界框。正文行宽不超过 38 个汉字，行高不低于 1.7。示意图是简单线条，每幅都有文字说明</td>
+<td>自动播放的画面；全屏人物照片；红黑警示色</td>
+</tr>
+<tr class="even">
+<td>声音</td>
+<td>暂无已验证的教学收益</td>
+<td>首版不使用任何声音。将来如果加入，必须由读者主动开启，默认关闭，并且同时提供不带声音的等价内容</td>
+<td>痰鸣声、监护仪声、“心跳渐慢”之类的模拟音</td>
+</tr>
+<tr class="odd">
+<td>动效</td>
+<td>只用于状态反馈：让人知道点击后发生了什么</td>
+<td>展开、收起不超过 150 毫秒；来源卡滑入不超过 200 毫秒。默认读取系统的“减少动态”设置，站内也可以手动设置。纯文字模式下动效为零</td>
+<td>自动轮播、滚动触发的动画、倒计时、渐黑遮罩、无限滚动</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-私人反思与数据">8　私人反思与数据</h2>
+<ul>
+<li>节末默认只显示供思考的问题，<strong>没有输入框</strong>。</li>
+<li>点“写给自己”才展开输入区。首次展开时先显示说明：只保存在这台设备的这个浏览器里；不会上传；同一设备上的其他人可能看到；清除浏览器数据后会丢失；可以导出为文本文件，也可以删除。</li>
+<li>不设账号。不嵌入分析脚本。如果日后出于维护需要加入访问统计，必须先单独评估并告知读者，并且访问统计不得用来证明教育效果。</li>
+</ul>
+<h2 id="9-其他功能的取舍">9　其他功能的取舍</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>功能</th>
+<th>对应的真实需求</th>
+<th>首版决定</th>
+<th>维护成本</th>
+<th>怎样验证值不值得做</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>来源中心</td>
+<td>想系统查依据的读者；审阅与纠错需要</td>
+<td>做，最小版</td>
+<td>低：与证据表同源</td>
+<td>来源查阅任务的完成率；“找不到依据”的反馈数量</td>
+</tr>
+<tr class="even">
+<td>反思笔记</td>
+<td>想记下自己的想法</td>
+<td>做，最小版，只在本机</td>
+<td>低：没有服务器</td>
+<td>测试中看读者是否理解保存方式</td>
+</tr>
+<tr class="odd">
+<td>地区切换</td>
+<td>不在大陆的读者</td>
+<td>做，只用于法律与事务一节</td>
+<td>中：每个地区都要法律审阅</td>
+<td>分类题</td>
+</tr>
+<tr class="even">
+<td>朗读、音频版</td>
+<td>视力障碍、阅读障碍的读者</td>
+<td>暂缓</td>
+<td>中：制作与更新</td>
+<td>先确认系统读屏功能可用；测试中有人明确提出来再做</td>
+</tr>
+<tr class="odd">
+<td>临终声音示例</td>
+<td>让读者对痰鸣等声音有心理准备</td>
+<td>暂缓</td>
+<td>中：制作、伦理审查、授权</td>
+<td>需要先有证据说明声音比文字更少造成误解</td>
+</tr>
+<tr class="even">
+<td>账号与同步</td>
+<td>换设备后继续看</td>
+<td>暂缓</td>
+<td>高：服务器、隐私合规</td>
+<td>A-10：测试中询问</td>
+</tr>
+<tr class="odd">
+<td>评论区、社区</td>
+<td>想知道别人怎么想</td>
+<td>暂缓</td>
+<td>很高：审核、隐私、读者之间互相误导</td>
+<td>访谈中若反复被提起，另行做风险评估</td>
+</tr>
+<tr class="even">
+<td>AI 问答</td>
+<td>想直接问自己的问题</td>
+<td><strong>不做</strong></td>
+<td>高，并且与核心目标冲突：生成的内容可能把信念说成事实</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>测验与打分</td>
+<td>想知道自己学没学会</td>
+<td><strong>不做</strong></td>
+<td>—</td>
+<td>与“不评价读者”冲突；检验放到研究里做</td>
+</tr>
+<tr class="even">
+<td>分享按钮</td>
+<td>想让家人也看</td>
+<td>暂缓</td>
+<td>低，但涉及隐私</td>
+<td>分享率不能证明效果；访谈中确认需求</td>
+</tr>
+<tr class="odd">
+<td>繁体或其他语言</td>
+<td>港台及海外读者</td>
+<td>暂缓</td>
+<td>高：内容与法律情境都要本地化</td>
+<td>访谈中记录需求</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="设计决策记录">设计决策记录</h2>
+<div class="tscroll"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>解决什么问题</th>
+<th>依据</th>
+<th>取舍</th>
+<th>怎样验证</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IA-1</td>
+<td>问题优先，不做课程式的固定路线</td>
+<td>固定顺序与“自主决定接下来了解什么”相冲突</td>
+<td>读者可能错过前提概念；用每节自带的“一句话回答”弥补</td>
+<td>从问题卡进入的读者，理解测试成绩不低于按主题进入的读者</td>
+</tr>
+<tr class="even">
+<td>IA-2</td>
+<td>并置矛盾的说法，不由网站裁决</td>
+<td>同一群人里相反的遗憾并存（R-06）；信念与事实分区</td>
+<td>有的读者会觉得“没给答案”</td>
+<td>立场感知题；访谈</td>
+</tr>
+<tr class="odd">
+<td>IA-3</td>
+<td>来源按钮贴在陈述旁，另有来源中心</td>
+<td>来源只放在页末时不容易被找到</td>
+<td>页面上多了视觉元素</td>
+<td>“这条说法的依据是什么”任务的成功率</td>
+</tr>
+<tr class="even">
+<td>IA-4</td>
+<td>不设进度百分比、徽章</td>
+<td>完成度会制造“必须读完”的压力</td>
+<td>读者不容易知道网站总共有多少内容；用主题首页的节列表代替</td>
+<td>访谈中问：是否感到被要求读完</td>
+</tr>
+<tr class="odd">
+<td>IA-5</td>
+<td>宗教与哲学的卡片不排序</td>
+<td>排列顺序会暗示主次</td>
+<td>不方便查找；提供按名称筛选</td>
+<td>测试中是否有人认为网站偏爱某一传统</td>
+</tr>
+<tr class="even">
+<td>IA-6</td>
+<td>节末的“离开这里”与“看下一节”同等显著</td>
+<td>把“继续”做得更显眼，会变成变相的催促</td>
+<td>阅读量可能更低（阅读量本来就不是目标）</td>
+<td>测试中不提示，看读者能否自己找到离开的出口</td>
+</tr>
+<tr class="odd">
+<td>IA-7</td>
+<td>首版不用声音</td>
+<td>没有证据说明声音示例有教学收益；相关的声音有较高的困扰风险</td>
+<td>少一种帮助理解的方式</td>
+<td>访谈中记录是否有人需要</td>
+</tr>
+<tr class="even">
+<td>IA-8</td>
+<td>反思默认只有问题，没有输入框</td>
+<td>不要求提交；不制造“必须写下点什么”的压力</td>
+<td>想写的人多点一次</td>
+<td>测试中观察；没有人因没有输入框而感到受阻</td>
+</tr>
+<tr class="odd">
+<td>IA-9</td>
+<td>三⑤ 让读者先自己归类，再揭示</td>
+<td>主动判断比被动阅读更有助于形成区分能力</td>
+<td>多一步操作；不打分</td>
+<td>分类题成绩与未做这步的版本对比（上线后研究）</td>
+</tr>
+</tbody>
+</table></div>
+</article></div>
+</main>
+<footer class="footer"><div class="wrap wrap--narrow">
+<ul class="footer-links"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul>
+<p>关于死亡的三件事 · 人类的遗憾、死亡的表现、死亡的终结。内容尚未经专业审阅；不提供医疗建议，也不能用来判断任何人的状况。</p>
+<p>没有账号，没有追踪脚本。阅读位置和笔记只保存在你自己的设备上。<a href="about.html#privacy">隐私说明</a></p>
+<p>核对日期：来源 2026-12-06；全球资源、GitHub 项目与影像 2026-12-13。</p>
+</div></footer>
+<div class="bar">
+<a class="bar-item" href="stop.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>暂停</a>
+<a class="bar-item" href="support.html">支持资源</a>
+<button type="button" class="bar-item" data-open="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="14" cy="17" r="2.3"/></svg>设置</button>
+</div>
+<dialog id="settings" class="sheet" aria-labelledby="settings-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="settings-title">设置</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭设置"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="field"><span class="fl" id="fl-theme">外观</span><div class="seg" role="group" aria-labelledby="fl-theme"><label><input type="radio" name="d3-theme" value="system" data-set="theme"><span>跟随系统</span></label><label><input type="radio" name="d3-theme" value="light" data-set="theme"><span>浅色</span></label><label><input type="radio" name="d3-theme" value="dark" data-set="theme"><span>深色</span></label></div></div><div class="field"><span class="fl" id="fl-motion">动效</span><div class="seg" role="group" aria-labelledby="fl-motion"><label><input type="radio" name="d3-motion" value="system" data-set="motion"><span>跟随系统</span></label><label><input type="radio" name="d3-motion" value="reduce" data-set="motion"><span>减少动态</span></label></div></div><div class="field"><span class="fl" id="fl-font">字号</span><div class="seg" role="group" aria-labelledby="fl-font"><label><input type="radio" name="d3-font" value="system" data-set="font"><span>标准</span></label><label><input type="radio" name="d3-font" value="large" data-set="font"><span>大</span></label><label><input type="radio" name="d3-font" value="larger" data-set="font"><span>特大</span></label></div></div><div class="field"><label class="switch"><input type="checkbox" data-set="plain"><span class="sw" aria-hidden="true"></span><b>纯文字模式</b></label><p class="small" style="margin:.5rem 0 0">去掉材质、阴影和颜色，只留文字、形状和边框。信息内容完全相同。</p></div><div class="field"><span class="fl">保存在这台设备上的内容</span><p class="small" style="margin:0 0 .7rem">阅读位置、写给自己的笔记、看过的来源和这些设置，只保存在这台设备的这个浏览器里，不会上传。</p><button type="button" class="btn btn--plain btn--danger" data-clear>清除本机数据</button></div></div></dialog><dialog id="source" class="sheet" aria-labelledby="source-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="source-title">来源</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>在阅读页点句子后面的“来源”按钮，这里会显示这条说法的出处、适用范围和核对情况。</p><p><a href="sources.html">全部依据都列在来源中心</a>。</p></div></dialog><dialog id="menu" class="sheet" aria-labelledby="menu-title"><div class="sheet-inner"><div class="sheet-head"><h2 id="menu-title">目录</h2><button type="button" class="sheet-close" data-close data-autofocus aria-label="关闭目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="menu-list"><li><a href="index.html">首页</a></li><li><a href="regret.html">人类的遗憾</a></li><li><a href="dying.html">死亡的表现</a></li><li><a href="ending.html">死亡的终结</a></li><li><a href="science.html">科学专题</a></li><li><a href="sources.html">来源中心</a></li><li><a href="resources.html">全球相关内容与 GitHub 项目</a></li><li><a href="support.html">支持资源</a></li><li><a href="about.html">关于本站</a></li><li><a href="plan.html">项目方案</a></li></ul></div></dialog>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
