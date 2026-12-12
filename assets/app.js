@@ -4,7 +4,7 @@
   'use strict';
 
   var root = document.documentElement;
-  var K = { settings: 'd3.settings', pos: 'd3.pos', notes: 'd3.notes', viewed: 'd3.viewed', open: 'd3.open', notice: 'd3.notice' };
+  var K = { settings: 'd3.settings', pos: 'd3.pos', notes: 'd3.notes', viewed: 'd3.viewed', open: 'd3.open', notice: 'd3.notice', wishes: 'd3.wishes', after: 'd3.after' };
   var storageOK = true;
   function get(key, fallback) {
     try { var v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
@@ -314,6 +314,7 @@
         return;
       }
       Object.keys(K).forEach(function (name) { remove(K[name]); });
+      document.dispatchEvent(new CustomEvent('d3:cleared'));
       settings = {}; applySettings(); syncSettingsForm();
       $$('textarea', document).forEach(function (t) { t.value = ''; });
       $$('[data-note]').forEach(function (box) { var a = $('.note-area', box), b = $('.note-open', box); if (a) a.hidden = true; if (b) b.hidden = false; });
@@ -321,6 +322,132 @@
       setTimeout(function () { btn.textContent = label; }, 3000);
       renderResume(); renderViewed();
     });
+  });
+
+  /* ---------- 工具箱：谈话卡 ---------- */
+  $$('[data-deck]').forEach(function (deck) {
+    var cards = $$('.print-card', deck);
+    if (!cards.length) return;
+    var catEl = $('[data-card-cat]', deck), qEl = $('[data-card-q]', deck), count = $('[data-card-count]', deck);
+    var drawBtn = $('[data-card-draw]', deck), shuffleBtn = $('[data-card-shuffle]', deck), printBtn = $('[data-card-print]', deck);
+    var all = $('.deck-all', deck), order = [], pos = 0;
+    function shuffled() {
+      var a = cards.map(function (_, i) { return i; });
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    function reset() { order = shuffled(); pos = 0; }
+    function draw() {
+      if (pos >= order.length) { count.textContent = '二十四张都抽过了。点“再抽一张”会重新洗牌。'; return; }
+      var c = cards[order[pos]];
+      catEl.textContent = c.getAttribute('data-cat');
+      qEl.textContent = $('.pc-q', c).textContent;
+      var card = $('.deck-card', deck);
+      card.classList.remove('is-drawing'); void card.offsetWidth; card.classList.add('is-drawing');
+      pos++;
+      count.textContent = '第 ' + pos + ' 张 / 共 ' + cards.length + ' 张';
+      drawBtn.textContent = pos >= cards.length ? '再抽一张（从头）' : '再抽一张';
+    }
+    reset();
+    drawBtn.addEventListener('click', function () {
+      if (pos >= order.length) {
+        if (drawBtn.getAttribute('data-reset') === '1') { reset(); drawBtn.removeAttribute('data-reset'); drawBtn.textContent = '再抽一张'; draw(); return; }
+        drawBtn.setAttribute('data-reset', '1'); drawBtn.textContent = '重新洗牌';
+        count.textContent = '二十四张都抽过了。点“重新洗牌”从头开始。';
+        return;
+      }
+      draw();
+    });
+    shuffleBtn.addEventListener('click', function () { reset(); drawBtn.removeAttribute('data-reset'); drawBtn.textContent = '再抽一张'; count.textContent = '重新洗过了，从第一张开始。'; });
+    if (printBtn) printBtn.addEventListener('click', function () {
+      var was = all ? all.open : false;
+      if (all) all.open = true;
+      setTimeout(function () { window.print(); if (all) all.open = was; }, 30);
+    });
+  });
+
+  /* ---------- 工具箱：照护愿望 ---------- */
+  $$('[data-wishes]').forEach(function (form) {
+    var fields = $$('[data-wish]', form), saved = $('[data-wishes-saved]', form);
+    var data = get(K.wishes, {});
+    function save() {
+      var d = {};
+      fields.forEach(function (f) { if (f.value.trim()) d[f.getAttribute('data-wish')] = f.value; });
+      if (Object.keys(d).length) set(K.wishes, d); else remove(K.wishes);
+      if (saved) saved.textContent = storageOK ? '已保存在这台设备上。' : '当前浏览器无法保存，请导出。';
+    }
+    fields.forEach(function (f) {
+      f.value = data[f.getAttribute('data-wish')] || '';
+      f.addEventListener('input', debounce(save, 300));
+    });
+    function text() {
+      var lines = ['关于死亡的三件事 · 照护愿望', '（写于 ' + new Date().toISOString().slice(0, 10) + '。这不是法律文件，也不构成医疗建议。）', ''];
+      fields.forEach(function (f) {
+        lines.push('【' + (f.getAttribute('data-print-label') || '') + '】');
+        lines.push(f.value.trim() || '（没有填写）');
+        lines.push('');
+      });
+      return lines.join('\n');
+    }
+    var exportBtn = $('[data-wishes-export]', form), printBtn = $('[data-wishes-print]', form), clearBtn = $('[data-wishes-clear]', form);
+    if (exportBtn) exportBtn.addEventListener('click', function () { save(); download('关于死亡的三件事-照护愿望.txt', text()); });
+    if (printBtn) printBtn.addEventListener('click', function () {
+      var out = $('[data-wishes-printout]');
+      if (out) {
+        out.innerHTML = '<h1>照护愿望</h1><p>写于 ' + new Date().toISOString().slice(0, 10) + '。这不是法律文件，也不构成医疗建议；请带给家人或医护人员谈。</p>' +
+          fields.map(function (f) {
+            return '<section style="margin-top:1.1rem"><h2>' + esc(f.getAttribute('data-print-label') || '') + '</h2><p>' + esc(f.value.trim() || '（没有填写）') + '</p></section>';
+          }).join('');
+      }
+      window.print();
+    });
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      if (clearBtn.getAttribute('data-armed') !== '1') {
+        clearBtn.setAttribute('data-armed', '1'); clearBtn.textContent = '再点一次，删除全部';
+        setTimeout(function () { clearBtn.removeAttribute('data-armed'); clearBtn.textContent = '删除全部'; }, 4000);
+        return;
+      }
+      remove(K.wishes); fields.forEach(function (f) { f.value = ''; });
+      clearBtn.removeAttribute('data-armed'); clearBtn.textContent = '删除全部';
+      if (saved) saved.textContent = '已删除本机保存的全部答案。';
+    });
+    document.addEventListener('d3:cleared', function () { fields.forEach(function (f) { f.value = ''; }); if (saved) saved.textContent = ''; });
+  });
+
+  /* ---------- 工具箱：身后清单 ---------- */
+  $$('[data-checklist]').forEach(function (root) {
+    var boxes = $$('input[data-check]', root), count = $('[data-check-count]', root), bar = $('[data-check-bar]', root), saved = $('[data-check-saved]', root);
+    var stored = get(K.after, []);
+    boxes.forEach(function (b) {
+      b.checked = stored.indexOf(b.getAttribute('data-check')) > -1;
+      b.addEventListener('change', update);
+    });
+    function update() {
+      var on = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.getAttribute('data-check'); });
+      if (on.length) set(K.after, on); else remove(K.after);
+      if (count) count.textContent = '已勾选 ' + on.length + ' / ' + boxes.length;
+      if (bar) bar.style.width = (boxes.length ? on.length / boxes.length * 100 : 0) + '%';
+      if (saved) saved.textContent = on.length ? '已保存在这台设备上。' : '';
+    }
+    update();
+    var clear = $('[data-check-clear]', root), print = $('[data-check-print]', root);
+    if (clear) clear.addEventListener('click', function () {
+      if (clear.getAttribute('data-armed') !== '1') {
+        clear.setAttribute('data-armed', '1'); clear.textContent = '再点一次，清空勾选';
+        setTimeout(function () { clear.removeAttribute('data-armed'); clear.textContent = '清空勾选'; }, 4000);
+        return;
+      }
+      boxes.forEach(function (b) { b.checked = false; });
+      remove(K.after); update();
+      clear.removeAttribute('data-armed'); clear.textContent = '清空勾选';
+    });
+    if (print) print.addEventListener('click', function () { window.print(); });
+    document.addEventListener('d3:cleared', function () { boxes.forEach(function (b) { b.checked = false; }); update(); });
+  });
+
+  /* ---------- 全站：清空本机数据后的联动 ---------- */
+  document.addEventListener('d3:cleared', function () {
+    $$('input[data-check]').forEach(function (b) { b.checked = false; });
   });
 
   /* ---------- 来源中心的筛选 ---------- */

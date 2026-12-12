@@ -38,7 +38,7 @@ function watch(page, tag) {
 }
 const shot = (page, name, opts) => page.screenshot(Object.assign({ path: path.join(OUT, name) }, opts || {}));
 
-const PAGES = ['index', 'regret', 'dying', 'ending', 'science', 'sources', 'resources', 'support', 'about', 'stop', 'plan',
+const PAGES = ['index', 'regret', 'dying', 'ending', 'science', 'tools', 'cards', 'ahead', 'after', 'sources', 'resources', 'support', 'about', 'stop', 'plan',
   'plan-01', 'plan-02', 'plan-03', 'plan-04', 'plan-05', 'plan-06'];
 const SOURCES = JSON.parse(fs.readFileSync(path.join(REPO, 'assets', 'sources.json'), 'utf8'));
 const src = (id) => SOURCES.find((s) => s.id === id);
@@ -397,7 +397,7 @@ async function partC(browser) {
     const tag = 'C' + w;
     const { ctx, page } = await newPage(browser, { viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'light' });
     watch(page, tag);
-    for (const p of ['index', 'regret', 'dying', 'ending', 'science', 'sources', 'resources', 'support', 'about', 'stop', 'plan', 'plan-04']) {
+    for (const p of ['index', 'regret', 'dying', 'ending', 'science', 'tools', 'cards', 'ahead', 'after', 'sources', 'resources', 'support', 'about', 'stop', 'plan', 'plan-04']) {
       await group(tag, async () => {
         await page.goto(p + '.html', { waitUntil: 'load' });
         await page.waitForTimeout(120);
@@ -476,7 +476,7 @@ async function partC(browser) {
 async function partD(browser) {
   const { ctx, page } = await newPage(browser, { viewport: { width: 1280, height: 860 }, colorScheme: 'light' });
   await page.addInitScript(() => localStorage.setItem('d3.settings', JSON.stringify({ theme: 'dark', plain: true, font: 'larger', motion: 'reduce' })));
-  for (const p of ['index', 'dying', 'ending', 'sources', 'support']) {
+  for (const p of ['index', 'dying', 'ending', 'tools', 'cards', 'ahead', 'after', 'sources', 'support']) {
     await page.goto(p + '.html', { waitUntil: 'load' });
     await page.evaluate(() => scrollTo(0, 0));
     await shot(page, 'x-plain-large-' + p + '.png');
@@ -485,7 +485,7 @@ async function partD(browser) {
   await ctx.close();
   const c2 = await browser.newContext({ baseURL: BASE, locale: 'zh-CN', viewport: { width: 1280, height: 860 }, colorScheme: 'dark' });
   const p2 = await c2.newPage();
-  for (const p of ['index', 'dying', 'ending', 'science', 'sources', 'resources', 'support', 'about', 'stop']) {
+  for (const p of ['index', 'dying', 'ending', 'science', 'tools', 'cards', 'ahead', 'after', 'sources', 'resources', 'support', 'about', 'stop']) {
     await p2.goto(p + '.html', { waitUntil: 'load' });
     await p2.evaluate(() => scrollTo(0, 0));
     await shot(p2, 'dark-' + p + '.png');
@@ -612,6 +612,120 @@ async function partF(browser) {
   await ctx.close();
 }
 
+/* ---------- G：工具箱 ---------- */
+async function partG(browser) {
+  const { ctx, page } = await newPage(browser, { viewport: { width: 1280, height: 860 }, colorScheme: 'light', acceptDownloads: true });
+  watch(page, 'G');
+
+  await group('G1 工具箱', async () => {
+    await page.goto('tools.html', { waitUntil: 'load' });
+    eq('G1', '四件工具', await page.locator('.tool-card').count(), 4);
+    eq('G1', '词表十个词', await page.locator('.word').count(), 10);
+    const tags = await page.locator('.word-tag').allInnerTexts();
+    check('G1', '每个词都标了“有出处/本站用法”：' + tags.join('、'), tags.length === 10 && tags.every((t) => /有出处|本站用法/.test(t)));
+    eq('G1', '导航高亮“工具”', await page.locator('.nav-links a[aria-current="page"]').innerText(), '工具');
+    await shot(page, 'g1-tools.png');
+    await page.locator('#words').scrollIntoViewIfNeeded();
+    await shot(page, 'g1-words.png');
+  });
+
+  await group('G2 谈话卡', async () => {
+    await page.goto('cards.html', { waitUntil: 'load' });
+    const q = () => page.locator('[data-card-q]').innerText();
+    const before = await q();
+    await page.locator('[data-card-draw]').click();
+    const first = await q();
+    check('G2', '抽卡后问题变化', before !== first, first);
+    eq('G2', '计数', await page.locator('[data-card-count]').innerText(), '第 1 张 / 共 24 张');
+    check('G2', '显示类别', ['记忆', '关系', '愿望', '想象'].includes(await page.locator('[data-card-cat]').innerText()));
+    const seen = new Set([first]);
+    for (let i = 0; i < 23; i++) { await page.locator('[data-card-draw]').click(); seen.add(await q()); }
+    eq('G2', '24 张抽完不重复', seen.size, 24);
+    await page.locator('[data-card-draw]').click();
+    eq('G2', '抽完后提示，按钮变“重新洗牌”', [await page.locator('[data-card-count]').innerText(), await page.locator('[data-card-draw]').innerText()], ['二十四张都抽过了。点“重新洗牌”从头开始。', '重新洗牌']);
+    await page.locator('[data-card-draw]').click();
+    eq('G2', '再点一次从头开始', await page.locator('[data-card-count]').innerText(), '第 1 张 / 共 24 张');
+    await shot(page, 'g2-cards.png');
+    await page.locator('[data-card-shuffle]').click();
+    eq('G2', '重新洗牌回到未抽状态', await page.locator('[data-card-count]').innerText(), '重新洗过了，从第一张开始。');
+    await page.evaluate(() => { window.__printed = 0; window.__openAtPrint = false; window.print = () => { window.__printed++; window.__openAtPrint = document.querySelector('.deck-all').open; }; });
+    await page.locator('[data-card-print]').click();
+    await page.waitForTimeout(250);
+    eq('G2', '打印时会展开整副卡并调用打印', [await page.evaluate(() => window.__printed), await page.evaluate(() => window.__openAtPrint)], [1, true]);
+    eq('G2', '整副卡一共 24 张', await page.locator('.print-card').count(), 24);
+    await page.locator('.deck-all').evaluate((d) => d.scrollIntoView());
+    await shot(page, 'g2-cards-all.png');
+  });
+
+  await group('G3 照护愿望', async () => {
+    await page.goto('ahead.html', { waitUntil: 'load' });
+    eq('G3', '六个问题', await page.locator('[data-wish]').count(), 6);
+    const ta = page.locator('#wish-1');
+    await ta.fill('早上能自己走到窗边');
+    await page.waitForFunction(() => (JSON.parse(localStorage.getItem('d3.wishes') || '{}').w1 || '') === '早上能自己走到窗边', null, { timeout: 3000 });
+    eq('G3', '自动保存到本机', await page.locator('[data-wishes-saved]').innerText(), '已保存在这台设备上。');
+    await page.reload({ waitUntil: 'load' });
+    eq('G3', '刷新后还在', await page.locator('#wish-1').inputValue(), '早上能自己走到窗边');
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }), page.locator('[data-wishes-export]').click()]);
+    const file = fs.readFileSync(await dl.path(), 'utf8');
+    check('G3', '导出的文本含问题、答案和“不是法律文件”', file.includes('一个好的日子') && file.includes('早上能自己走到窗边') && file.includes('不是法律文件'), file.slice(0, 80));
+    await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; }; });
+    await page.locator('[data-wishes-print]').click();
+    await page.waitForTimeout(150);
+    const pv = await page.locator('[data-wishes-printout]').innerText();
+    check('G3', '打印稿包含答案并调用打印', (await page.evaluate(() => window.__printed)) === 1 && pv.includes('早上能自己走到窗边'), pv.slice(0, 80));
+    await shot(page, 'g3-wishes.png');
+    const clear = page.locator('[data-wishes-clear]');
+    await clear.click();
+    check('G3', '第一次点删除只是确认', (await page.locator('#wish-1').inputValue()) === '早上能自己走到窗边');
+    await clear.click();
+    eq('G3', '确认后清空并删除存储', [await page.locator('#wish-1').inputValue(), await page.evaluate(() => localStorage.getItem('d3.wishes'))], ['', null]);
+  });
+
+  await group('G4 身后清单', async () => {
+    await page.goto('after.html', { waitUntil: 'load' });
+    eq('G4', '20 项', await page.locator('input[data-check]').count(), 20);
+    eq('G4', '初始进度', await page.locator('[data-check-count]').innerText(), '已勾选 0 / 20');
+    for (const k of ['a1', 'b2', 'd3']) await page.locator('input[data-check="' + k + '"]').check();
+    eq('G4', '勾选三项', await page.locator('[data-check-count]').innerText(), '已勾选 3 / 20');
+    eq('G4', '写入本机存储', JSON.parse(await page.evaluate(() => localStorage.getItem('d3.after'))), ['a1', 'b2', 'd3']);
+    await page.reload({ waitUntil: 'load' });
+    eq('G4', '刷新后恢复勾选', [await page.locator('input[data-check="a1"]').isChecked(), await page.locator('[data-check-count]').innerText()], [true, '已勾选 3 / 20']);
+    await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; }; });
+    await page.locator('[data-check-print]').click();
+    eq('G4', '打印按钮调用打印', await page.evaluate(() => window.__printed), 1);
+    await shot(page, 'g4-after.png');
+    const clear = page.locator('[data-check-clear]');
+    await clear.click();
+    await clear.click();
+    eq('G4', '清空勾选', [await page.locator('[data-check-count]').innerText(), await page.evaluate(() => localStorage.getItem('d3.after'))], ['已勾选 0 / 20', null]);
+    await page.goto('ahead.html', { waitUntil: 'load' });
+    await page.locator('#wish-2').fill('让妹妹替我说话');
+    await page.waitForFunction(() => !!localStorage.getItem('d3.wishes'));
+    await page.goto('after.html', { waitUntil: 'load' });
+    await page.locator('input[data-check="c1"]').check();
+    await page.goto('stop.html', { waitUntil: 'load' });
+    const sc = page.locator('section#data [data-clear]');
+    await sc.click(); await sc.click();
+    eq('G4', '“清除本机数据”也清掉照护愿望和清单', await page.evaluate(() => [localStorage.getItem('d3.wishes'), localStorage.getItem('d3.after')]), [null, null]);
+  });
+
+  await group('G5 手机上的工具', async () => {
+    const ctxM = await browser.newContext({ baseURL: BASE, locale: 'zh-CN', viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    const pM = await ctxM.newPage();
+    for (const p of ['tools', 'cards', 'ahead', 'after']) {
+      await pM.goto(p + '.html', { waitUntil: 'load' });
+      eq('G5', p + '：没有横向溢出', await pM.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true);
+      await shot(pM, 'g5-m390-' + p + '.png');
+    }
+    await pM.goto('cards.html', { waitUntil: 'load' });
+    await pM.locator('[data-card-draw]').tap();
+    check('G5', '手机上可以抽卡', (await pM.locator('[data-card-count]').innerText()).includes('第 1 张'));
+    await ctxM.close();
+  });
+  await ctx.close();
+}
+
 /* ---------- E：文字对比度（浅色和深色） ---------- */
 async function partE(browser) {
   const { ctx, page } = await newPage(browser, { viewport: { width: 1280, height: 860 }, colorScheme: 'light' });
@@ -639,6 +753,7 @@ async function partE(browser) {
   if (on('C')) await partC(browser);
   if (on('D')) await partD(browser);
   if (on('F')) await partF(browser);
+  if (on('G')) await partG(browser);
   if (on('E')) Object.assign(contrast, await partE(browser));
   await browser.close();
   fs.writeFileSync(path.join(__dirname, 'result.json'), JSON.stringify({ results, errors, heights, contrast }, null, 1));

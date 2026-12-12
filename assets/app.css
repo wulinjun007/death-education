@@ -561,6 +561,69 @@ dialog.sheet[open] { animation: sheet-in 0.28s cubic-bezier(0.2, 0, 0.2, 1); }
 .film-progress span { display: block; height: 100%; width: 20%; background: var(--accent); border-radius: 99px; transition: width 0.45s ease; }
 .film-note { margin: 0.9rem 0 0; font-size: 0.82rem; line-height: 1.55; color: var(--label-3); }
 
+/* ---------- 工具箱 ---------- */
+.tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.tool-card { position: relative; display: block; padding: 1.6rem 1.7rem 1.5rem; background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--shadow-card); color: var(--label); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.tool-card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.tool-card h2 { font-size: 1.45rem; margin: 0.15rem 0 0.5rem; }
+.tool-card p { font-size: 1rem; line-height: 1.6; color: var(--label-2); }
+.tool-card .eyebrow { margin-bottom: 0.2rem; }
+.tool-meta { font-size: 0.82rem !important; color: var(--label-3) !important; margin-top: 0.9rem; padding-right: 2rem; }
+.tool-card .chev { position: absolute; right: 1.5rem; bottom: 1.45rem; color: var(--label-3); }
+
+.words { margin: 0; }
+.word { padding: 1.1rem 0; border-top: 0.5px solid var(--separator); }
+.word dt { font-size: 1.12rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.word dd { margin: 0.4rem 0 0; }
+.word dd p { font-size: 1rem; line-height: 1.65; color: var(--label-2); }
+.word dd p + p { margin-top: 0.3rem; }
+.word-tag { font-size: 0.72rem; font-weight: 500; color: var(--label-3); border: 0.5px solid var(--separator-strong); border-radius: 980px; padding: 0.05rem 0.45rem; }
+
+/* 谈话卡 */
+.deck { max-width: 36rem; margin: 0 auto; }
+.deck-stage { position: relative; min-height: 15rem; }
+.deck-card { position: relative; z-index: 2; min-height: 15rem; padding: 2.6rem 2rem; background: var(--surface); border-radius: 1.5rem; box-shadow: var(--shadow-lift); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.deck-back { position: absolute; inset: 0.7rem -0.45rem -0.7rem 0.45rem; z-index: 1; background: var(--accent-tint); border-radius: 1.5rem; transform: rotate(-1.4deg); }
+.deck-cat { font-size: 0.82rem; font-weight: 600; color: var(--accent-text); margin-bottom: 0.9rem; }
+.deck-q { font-size: clamp(1.22rem, 2.5vw, 1.65rem); font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; }
+.deck-card.is-drawing { animation: card-in 0.34s cubic-bezier(0.2, 0, 0.2, 1); }
+@keyframes card-in { from { transform: translateY(8px) rotate(0.4deg); } to { transform: none; } }
+.deck-count { text-align: center; font-size: 0.85rem; color: var(--label-3); margin: 1.1rem 0 0; }
+.deck .btn-row { justify-content: center; margin-top: 0.9rem; }
+.deck-all { margin-top: 1.6rem; }
+.deck-all > summary { cursor: pointer; font-size: 0.95rem; color: var(--label-2); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.deck-all > summary::-webkit-details-marker { display: none; }
+.deck-all[open] > summary { margin-bottom: 1rem; }
+.print-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+.print-card { border: 0.5px solid var(--separator-strong); border-radius: 1rem; padding: 1.1rem 1.2rem; min-height: 8.5rem; background: var(--surface); break-inside: avoid; }
+.pc-cat { font-size: 0.78rem; font-weight: 600; color: var(--label-3); margin-bottom: 0.4rem; }
+.pc-q { font-size: 0.98rem; line-height: 1.55; }
+
+/* 照护愿望 */
+.tool-form { margin-top: 1.6rem; }
+.wish { padding: 1.15rem 0; border-top: 0.5px solid var(--separator); }
+.wish:first-of-type { border-top: 0; }
+.wish label { display: block; font-size: 1.02rem; font-weight: 600; line-height: 1.55; margin-bottom: 0.55rem; }
+.wish .hint { font-size: 0.85rem; font-weight: 400; color: var(--label-3); }
+.wish textarea { width: 100%; min-height: 4.6rem; padding: 0.75rem 0.9rem; border-radius: 0.9rem; border: 0.5px solid var(--separator-strong); background: var(--surface); color: var(--label); font: inherit; font-size: 1rem; line-height: 1.6; resize: vertical; }
+.wish textarea:focus-visible { outline: 0.2rem solid var(--focus); outline-offset: 0.1rem; }
+.tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.2rem; }
+.tool-saved { font-size: 0.85rem; color: var(--label-3); }
+.print-only { display: none; }
+
+/* 身后清单 */
+.check-summary { display: flex; align-items: center; gap: 0.8rem; margin: 1.4rem 0 0.4rem; }
+.check-count { font-size: 0.88rem; color: var(--label-2); white-space: nowrap; }
+.check-bar { flex: 1; height: 0.35rem; border-radius: 99px; background: var(--fill); overflow: hidden; }
+.check-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width 0.3s ease; }
+.check-group { border: 0; padding: 1.2rem 0 0; margin: 0; }
+.check-group legend { font-size: 1.05rem; font-weight: 600; padding: 0; margin-bottom: 0.5rem; }
+.check { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.55rem 0; font-size: 1rem; line-height: 1.6; cursor: pointer; }
+.check input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.22rem; accent-color: var(--accent); cursor: pointer; }
+.check input:focus-visible { outline: 0.2rem solid var(--focus); outline-offset: 0.15rem; }
+.check span { color: var(--label); }
+.check small { display: block; color: var(--label-3); font-size: 0.85rem; margin-top: 0.1rem; }
+
 /* ---------- 手机 ---------- */
 @media (max-width: 1067px) {
   .themes { grid-template-columns: 1fr; }
@@ -592,6 +655,9 @@ dialog.sheet[open] { animation: sheet-in 0.28s cubic-bezier(0.2, 0, 0.2, 1); }
   .film-stage { aspect-ratio: 4 / 3; }
   .film-caption { min-height: 4.4em; }
   .fig > svg { padding: 0.9rem 0.85rem; }
+  .tool-grid { grid-template-columns: 1fr; }
+  .deck-card { padding: 2rem 1.2rem; min-height: 13rem; }
+  .print-cards { grid-template-columns: 1fr; }
 }
 @keyframes sheet-up { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
 
@@ -657,8 +723,18 @@ html[data-motion="reduce"] .film-storyboard { display: block !important; }
 }
 
 @media print {
-  .nav, .localnav, .bar, .draft, .skip, .filters { display: none !important; }
+  .nav, .localnav, .bar, .draft, .skip, .filters, .footer, .tool-actions, .deck .btn-row, .deck-count, .deck-all > summary, .check-summary { display: none !important; }
   body { padding: 0; background: #fff; color: #000; }
+  .page-article { background: #fff; }
   .chg-b { display: block; }
   a { color: #000; }
+  .print-only { display: block; }
+  .tool-form, .deck-stage, .deck-back { display: none !important; }
+  .print-cards { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 8mm; }
+  .print-card { border: 1pt solid #999; border-radius: 4mm; padding: 5mm; min-height: 42mm; background: #fff; }
+  .pc-cat { font-size: 9pt; color: #555; }
+  .pc-q { font-size: 11.5pt; line-height: 1.5; }
+  .tool-card, .note-box, .words, .word { box-shadow: none; }
+  .check { break-inside: avoid; }
+  .check input { width: 1rem; height: 1rem; }
 }

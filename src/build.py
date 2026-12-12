@@ -210,12 +210,13 @@ def toc(fragment):
 
 # ---------- 页面外壳 ----------
 NAV_ITEMS = [
-    ("regret.html", "遗憾"), ("dying.html", "表现"), ("ending.html", "终结"), ("science.html", "科学专题"),
+    ("regret.html", "遗憾"), ("dying.html", "表现"), ("ending.html", "终结"), ("tools.html", "工具"),
     ("sources.html", "来源"), ("resources.html", "全球资源"), ("about.html", "关于"),
 ]
 ALL_PAGES = [
     ("index.html", "首页"), ("regret.html", "人类的遗憾"), ("dying.html", "死亡的表现"), ("ending.html", "死亡的终结"),
-    ("science.html", "科学专题"), ("sources.html", "来源中心"), ("resources.html", "全球相关内容与 GitHub 项目"),
+    ("science.html", "科学专题"), ("tools.html", "工具箱"), ("cards.html", "谈话卡"), ("ahead.html", "照护愿望"),
+    ("after.html", "身后清单"), ("sources.html", "来源中心"), ("resources.html", "全球相关内容与 GitHub 项目"),
     ("support.html", "支持资源"), ("about.html", "关于本站"), ("plan.html", "项目方案"),
 ]
 
@@ -347,6 +348,14 @@ def main():
          "ending.html", True, [("s1", "① 生命功能如何停止"), ("s2", "② 法律与事务"), ("s3", "③ 关系与社会影响"), ("s4", "④ 宗教与哲学"), ("s5", "⑤ 知道与不知道")], True),
         ("science", "科学专题：人类能否消灭死亡 — %s" % SITE, "寿命上限是不是固定的？这是一个正在争论的科学问题。这个专题只讨论寿命和衰老，不回答“死后”。",
          "science.html", True, None, True),
+        ("tools", "工具箱：谈话卡、照护愿望、身后清单与词表 — %s" % SITE, "四件可以在本机使用的工具：24 张谈话卡、照护愿望工作纸、身后清单和十个常用词。不需要账号，不上传。",
+         "tools.html", False, [("tools", "四件工具"), ("words", "十个词"), ("from", "这些工具从哪里来")], True),
+        ("cards", "谈话卡：24 个问题 — %s" % SITE, "24 张谈话卡，分记忆、关系、愿望、想象四组。抽一张或整副打印，附主持原则与停止规则。",
+         "tools.html", False, None, True),
+        ("ahead", "照护愿望 — %s" % SITE, "五个问题，帮你把重病或临终时的愿望说清楚，并让该知道的人知道。只保存在本机，可导出或打印；不是法律文件。",
+         "tools.html", False, None, True),
+        ("after", "身后清单 — %s" % SITE, "亲人去世后要确认和要问的事，按医疗、法律与事务、数字账号、告别与遗物四组列出。勾选进度只存本机。",
+         "tools.html", False, None, True),
         ("sources", "来源中心 — %s" % SITE, "站内每一条事实陈述的依据：内容主张、来源、适用情境、限制与反例、核对层级和审阅状态。",
          "sources.html", False, None),
         ("resources", "全球相关内容与 GitHub 项目 — %s" % SITE, "世界各地在做死亡教育、临终讨论和哀伤支持的公开资源，以及 GitHub 上相关的开源项目。每一条都核对过链接。",
