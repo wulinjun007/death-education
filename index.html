@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>死亡教育 · 证据驱动</title>
+<style>
+:root {
+  --bg: #f5f5f7;
+  --text: #1d1d1f;
+  --secondary: #86868b;
+  --accent: #0071e3;
+  --card: #ffffff;
+  --max: 980px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.47;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(245,245,247,0.8);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  padding: 0 22px;
+  height: 48px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+nav a { color: var(--text); text-decoration: none; font-size: 14px; margin: 0 12px; }
+nav a:hover { color: var(--accent); }
+.logo { font-weight: 600; letter-spacing: -0.01em; }
+.container { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+.hero {
+  padding: 120px 0 80px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 56px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.07;
+  margin-bottom: 16px;
+}
+.hero p { font-size: 21px; color: var(--secondary); max-width: 600px; margin: 0 auto 32px; }
+.btn {
+  display: inline-block; background: var(--accent); color: white; padding: 12px 22px;
+  border-radius: 980px; text-decoration: none; font-size: 17px; font-weight: 400;
+}
+.btn:hover { background: #0077ed; }
+section { padding: 80px 0; }
+section h2 {
+  font-size: 40px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 24px;
+  text-align: center;
+}
+.card {
+  background: var(--card); border-radius: 18px; padding: 40px; margin: 24px 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.card h3 { font-size: 28px; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.01em; }
+.card p, .card li { margin-bottom: 12px; color: #333; }
+.card ul { padding-left: 20px; }
+.sources { font-size: 14px; color: var(--secondary); margin-top: 16px; }
+footer {
+  text-align: center; padding: 40px 0; color: var(--secondary); font-size: 12px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+@media (max-width: 768px) {
+  .hero h1 { font-size: 36px; }
+  .hero { padding: 80px 0 60px; }
+  section h2 { font-size: 32px; }
+  .card { padding: 24px; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">死亡教育</div>
+  <div>
+    <a href="#regrets">人类的遗憾</a>
+    <a href="#manifestations">死亡的表现</a>
+    <a href="#end">死亡的终结</a>
+    <a href="#sources">依据</a>
+  </div>
+</nav>
+
+<div class="hero container">
+  <h1>直面死亡<br>以证据为凭</h1>
+  <p>基于 thanatology 一手研究与临床数据，探讨人类的遗憾、死亡的表现与死亡的终结。</p>
+  <a href="#regrets" class="btn">开始阅读</a>
+</div>
+
+<section id="regrets">
+  <div class="container">
+    <h2>人类的遗憾</h2>
+    <div class="card">
+      <h3>时间模式：短期行动，长期不行动</h3>
+      <p>Gilovich 与 Medvec（1994–1995）通过电话调查、问卷与访谈发现，人们最大的遗憾往往是未能做的事情（inaction），而非做过的错误（action）。短期更多后悔行动，长期更多后悔不行动。</p>
+      <ul>
+        <li>原始方法：情景实验 + 回顾性报告，显示不行动遗憾随时间增强。</li>
+        <li>后续复制与情感剖面研究确认：行动遗憾偏“热”情绪（愤怒），不行动遗憾含 wistfulness 与 despair。</li>
+        <li>临终对话研究识别 validation regret、intersubjective regret、encumbrance regret 等主题。</li>
+      </ul>
+      <p class="sources">主要来源：Gilovich & Medvec, Journal of Personality and Social Psychology (1994); Psychological Review (1995)。注意区分系统研究与临床轶事（如 Bronnie Ware 观察）。</p>
+    </div>
+  </div>
+</section>
+
+<section id="manifestations">
+  <div class="container">
+    <h2>死亡的表现</h2>
+    <div class="card">
+      <h3>高特异性临床体征</h3>
+      <p>David Hui 等 IPOD 前瞻性纵向队列研究（357 例晚期癌症患者，每 12 小时系统记录）识别出死亡前 3 天内高特异性（>95%）体征，并计算阳性似然比（LR）。</p>
+      <ul>
+        <li>非反应性瞳孔（LR ≈ 16.7）</li>
+        <li>桡动脉无脉（LR ≈ 15.6）</li>
+        <li>下颌运动呼吸（LR ≈ 10）</li>
+        <li>Cheyne-Stokes 呼吸、死亡喉鸣、尿量显著减少等</li>
+        <li>早期体征（意识下降、PPS ≤20%、液体吞咽困难）出现更早，特异性较低</li>
+      </ul>
+      <p>这些为观察性预后标志，非绝对预测。样本以癌症为主。Cicely Saunders 的 total pain 框架进一步涵盖身体、心理、社会与精神维度。</p>
+      <p class="sources">主要来源：Hui et al., The Oncologist (2014); Cancer (2015)。NCI PDQ Last Days of Life 与 Hospice Foundation 指南引用相关观察。</p>
+    </div>
+  </div>
+</section>
+
+<section id="end">
+  <div class="container">
+    <h2>死亡的终结</h2>
+    <div class="card">
+      <h3>生物、叙事与文化层面</h3>
+      <p>生理终结：永久丧失意识能力与全部脑干功能（循环停止或灾难性脑损伤后）。</p>
+      <p>叙事与意义：Kübler-Ross 通过约 200 例原始访谈强调倾听患者本身；Saunders 临床记录与“total pain”概念强调未竟事务处理与多维照护。终结不仅是生物停止，也是叙事重构与哀伤适应的起点。</p>
+      <p>文化差异：华人语境更多讨论“生死素养”“善生善死”，而非单纯死亡教育。ADEC Body of Knowledge 提供跨学科共识框架。</p>
+      <p class="sources">主要来源：Kübler-Ross 原始访谈方法；Saunders 档案与 writings；ADEC Handbook of Thanatology 与 Body of Knowledge Outline。</p>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="container">
+    <h2>方法与可信依据</h2>
+    <div class="card">
+      <h3>一手素材与专业标准</h3>
+      <ul>
+        <li>前瞻性队列 + 系统体征记录（Hui 团队）</li>
+        <li>原始患者访谈与临床笔记（Kübler-Ross, Saunders）</li>
+        <li>验证量表：PPS、Decision Regret Scale 等</li>
+        <li>专业共识：ADEC 认证体系与 Body of Knowledge；NCI/ACP 临床指南</li>
+        <li>可重复性：高特异性体征与遗憾时间模式有后续引用与复制研究</li>
+      </ul>
+      <p>本站内容基于同行评审研究与临床指南，教育用途，不构成医疗建议。局限透明：样本偏向、设计质量差异等已注明。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>证据驱动的死亡教育 · 基于 thanatology 一手研究</p>
+    <p>© 2026 · 仅供教育参考</p>
+  </div>
+</footer>
+</body>
+</html>
